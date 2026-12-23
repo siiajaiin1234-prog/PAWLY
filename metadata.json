@@ -1,0 +1,6 @@
+{
+  "name": "PAWLY",
+  "description": "Premium pet lifestyle storefront, calm studio grooming booking, adoption portal, community stories, and pet care journal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

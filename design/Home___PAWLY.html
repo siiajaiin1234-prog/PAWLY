@@ -1,0 +1,1304 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAWLY — Because They Deserve the Best</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3e4a379c03de727f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#445A42',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#5C7359',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#7D5540',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4C7B2',
+        'on-secondary-container': '#3A2B22',
+        'accent': '#F4C7B2',
+        'on-accent': '#3A2B22',
+        'warm-beige': '#EFE8DC',
+        'on-warm-beige': '#3A2B22',
+        'soft-peach': '#F4C7B2',
+        'on-soft-peach': '#3A2B22',
+        'dark-brown': '#3A2B22',
+        'background': '#FAF7F2',
+        'on-background': '#3A2B22',
+        'surface': '#FAF7F2',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F1E9',
+        'surface-container': '#EFE8DC',
+        'surface-container-high': '#E7DFD1',
+        'on-surface': '#3A2B22',
+        'on-surface-variant': '#665448',
+        'outline': '#8C7A6B',
+        'outline-variant': '#DDD3C4',
+        'success': '#3E6B48',
+        'on-success': '#FFFFFF',
+        'warning': '#A66324',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '72px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body id="top" class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- SHARED NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight leading-none">PAWLY</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pet Lifestyle</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="#top" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary py-1 whitespace-nowrap">Home</a>
+          <a href="#shop" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1 whitespace-nowrap">Shop</a>
+          <a href="#services" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1 whitespace-nowrap">Services</a>
+          <a href="../adoption/Adoption.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1 whitespace-nowrap">Adoption</a>
+          <a href="../community/Community.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1 whitespace-nowrap">Community</a>
+          <a href="../journal/Journal.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1 whitespace-nowrap">Blog</a>
+          <a href="../about/AboutUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1 whitespace-nowrap">About Us</a>
+          <a href="../contact/ContactUs.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1 whitespace-nowrap">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="openSearchModal()" aria-label="Search products" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-warm-beige transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </button>
+          <button type="button" onclick="openWishlistDrawer()" aria-label="Open wishlist" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-soft-peach transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">favorite</span>
+            <span id="wishlist-badge" hidden class="absolute -top-1 -right-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-soft-peach px-1 text-on-soft-peach font-label text-label-sm">0</span>
+          </button>
+          <button type="button" onclick="openCartDrawer()" aria-label="Open shopping cart" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-warm-beige transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+            <span id="cart-badge" class="absolute -top-1 -right-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1 text-on-primary font-label text-label-sm tabular-nums">0</span>
+          </button>
+          <button type="button" onclick="openAccountModal()" aria-label="Account" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-warm-beige transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+          </button>
+          <button type="button" onclick="openMobileNav()" aria-label="Open menu" class="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-warm-beige">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- B. HERO SECTION -->
+      <section class="bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-5 flex flex-col items-start gap-6">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-2 rounded-full bg-soft-peach px-4 py-1.5 text-on-soft-peach">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Because They Deserve the Best</span>
+              </span>
+              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                Everything They Need. All in One Place.
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+                Discover premium essentials, thoughtful care and everything your furry companions deserve.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#shop" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Products</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-7 py-3.5 text-on-surface hover:bg-warm-beige transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Discover Our Services</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="relative rounded-xl overflow-hidden border border-outline-variant bg-warm-beige aspect-[16/10]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-8REqm--7iVEqF4vRCKOHvGD5AiGgOytpJxPN9elbXJFhAxg8hj1yjhoAUmZYEMSIBP-y0NBoFEaCMwK64NvcC8LBRZLkLh5GI454WmRQlOs6vGwh60Xso_6jV0RcKlTvpGhrce71io6woUMK8197QE41lOe5NS_BUIMSAENSS2iUyxhyZehf3YWqCEga9dhKWvdbzF65FGMhIDtnILL2X6rb2GAbIDvNpKm0lremaYCVKn7u" alt="Happy golden retriever and tabby cat relaxing together on a cream bouclé sofa in a sunlit living room" class="w-full h-full object-cover" data-stitch-original-src="b243e7608564817c===../../images/hero_dog_cat.jpg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. SHOP BY CATEGORY -->
+      <section class="bg-warm-beige py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Shop by Category</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Thoughtfully curated essentials for daily nourishment, play, comfort, and style.</p>
+            </div>
+            <a href="#shop" onclick="selectCategory(&#39;All&#39;)" class="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline whitespace-nowrap">
+              <span>View all products</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 items-stretch">
+            <a href="#shop" onclick="selectCategory(&#39;Pet Food&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-3 flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change">
+              <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgu6hoS_cNoOPJ6djnewdLfsCyfJP0QhAkO7SYqKjjyWmR88h77lgW5zTBc6F5CzTgvK7vV4e__AunAY41KoAqW5wiBXKFeyt0ALx-NYZVfDN3c_r0829t-M3Q_8_Gmuov5CPvYXL8y1L-UreSeWpXLjVTr83aCbpMOy5_KT8SnGzPVlI_VdPveU9MjBdDhDSgEOAJAr4wHZohFS9s6qQ0PhGytnar1FT15Ft2LaMRBR751lb5TLH-LPI" alt="Pet Food" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="b20cc3fdc33fa787===../../images/prod_food_kibble.jpg">
+              </div>
+              <div class="flex flex-col gap-0.5 px-1 pb-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pet Food</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Natural nutrition</span>
+              </div>
+            </a>
+
+            <a href="#shop" onclick="selectCategory(&#39;Toys&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-3 flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change">
+              <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwFM2u68_XEtAyVOUg3aEGX7xe6R7z818Nphs7FDQ6ipco5C2GooTXK3QfYUOiPZ7eJay5AhPn9-1HHuBrNm5dfzga_O2YQ-EwXjtNrtWQl_v4Oq_zr5Hkm5N8amnQTAcakMp-A1QbDxyJDdX2sqG2v5QUiNDXm3dX6s9onwZSXvMwUFa3rQ3s095BrkIai5qbel7DzlOhiR3S_pZ-mTn6za9rucIMy4bKb0YPvh8GWvTNDns0Zg" alt="Toys" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="66c85a66e165b793===../../images/prod_toy_rope.jpg">
+              </div>
+              <div class="flex flex-col gap-0.5 px-1 pb-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Toys</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Play &amp; enrichment</span>
+              </div>
+            </a>
+
+            <a href="#shop" onclick="selectCategory(&#39;Accessories&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-3 flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change">
+              <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3X0LUJ52SzUOptULYAoxRj3PqdBYBYs-wdUFD82RkWojKJeShfoXHm6OsqxJ3OCwdKp0KunyTOnBhfO9rfkKaF3mvdEe7eeXH09X1H_7xobf3teWiZ2K5ySFcW4lVfu7WsHdmqhVSo6P8zo_Tm8jN_H5N81zDpsjJm7EKL9gIN1xuaggAwTdxfamPyM8WUX8Zsk7C4AOdqRzoN2SzYwWrrmEywmqx2eGQNZ7gtP4mnLx1fCma1x3w" alt="Accessories" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="21a78bcb3f6c9577===../../images/prod_acc_collar.jpg">
+              </div>
+              <div class="flex flex-col gap-0.5 px-1 pb-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Accessories</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Collars &amp; harnesses</span>
+              </div>
+            </a>
+
+            <a href="#shop" onclick="selectCategory(&#39;Grooming Products&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-3 flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change">
+              <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmYpwyRhKf-cKACvFxIczEVGQw4o8-YRBLXLH_s7mhRudaDAhZ1oSu1Ly0_h89-aQWM3c6LBuhcmAivJ9-mL4BGcmL4YJhgtQOEw0GuA5UMHSCrmTJ8XNH67n0h3GxUOrX8naDnYiJkBJEJ9-uOZhpmvJyJZOZdcrYIDghWo0Mwxvy4rPLNOG2djWyYEiqfteoUDMjjfwC6wAXM0f3V099WiGiM2b_wdP_h9mgm5LLHNKIcbkUDexYffxjnA" alt="Grooming Products" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="ab3ec9ff06a45c2d===../../images/prod_groom_shampoo.jpg">
+              </div>
+              <div class="flex flex-col gap-0.5 px-1 pb-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Grooming</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Coat &amp; skin care</span>
+              </div>
+            </a>
+
+            <a href="#shop" onclick="selectCategory(&#39;Beds &amp; Furniture&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-3 flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change">
+              <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_Gp4QOyW6Ix6efYFzQoWc7VpPQaN_qFaMd63f-9EFVZdOpclN8cjdHsOQw5Noe13QnDyYojJRBV1Yu4NO14uyVGfR3p12P9rhJ1ELWxOGOwlUE_lNZi1vKe-rSmui00APiOwOCK6tq8TRPu6BomtQMXkOhVIRktYoCZZ3J69RrG2hYl66gTGCKXrFPrD28LGg4Vzd_52SADnJNBH-F-6uvoSx8mwGWDUwePiMcKNVvItixGqgJUOP" alt="Beds &amp; Furniture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="89881f926d3b5713===../../images/prod_bed_linen.jpg">
+              </div>
+              <div class="flex flex-col gap-0.5 px-1 pb-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Beds &amp; Furniture</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Restful lounges</span>
+              </div>
+            </a>
+
+            <a href="#shop" onclick="selectCategory(&#39;Pet Clothing&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-3 flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change">
+              <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOROPtd9MgHI9OuZgsKvGhAta80uyflT-OdQrNyu5cj2QlnJFm2P9iLN-WyYR56SNn3CywJnCqYsIfPZ6IZxI4qDly63cqqB5ILG1p4dILpTOubqeJgxGSJgQmWlpY2yZxn4jytKD-Jk971kz3zpVh-UcxkPXUWSbC0d0frvGZJ_Pw6afyGBp2glSeOjkzsduHLdOUdyvWCp_DmWmVTS4vE5eeb3FYmb7gojbXgY7_1EA8yTyqVg0vbeyE" alt="Pet Clothing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="d8b06c2866611a4e===../../images/prod_cloth_sweater.jpg">
+              </div>
+              <div class="flex flex-col gap-0.5 px-1 pb-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pet Clothing</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Knitwear &amp; bandanas</span>
+              </div>
+            </a>
+
+            <a href="#shop" onclick="selectCategory(&#39;Pet Care Essentials&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-3 flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-state-change">
+              <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBC2Ld3XdpjFMx9GGJH2oJ-HSuCskCQGi68Lu_8-vfWZIiOOLh2jPRt95D2xk4PnZpVjEINBZKyC_5tmEYi8_PKwBYkVd4NutuD-98kukaCVGP9HqWkr6EYPSJbhGL6EaRSw0dODqsaWjx3hZM9IOfL9E_R5cgZRVzzjLvI2ZC-x74P5_ooqdFckOoXq9vgWn4w4-hyeqGWg0EbvoFHghuAORXNXrY2GQfDafapAndC5CNfungDFjf4" alt="Pet Care Essentials" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="17636592b2b94a47===../../images/prod_care_balm.jpg">
+              </div>
+              <div class="flex flex-col gap-0.5 px-1 pb-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Care Essentials</h3>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Balms &amp; hygiene</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. FULL SHOP SECTION (16 Products, Filters, Search, Sort) -->
+      <section id="shop" class="scroll-mt-24 bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-6">
+            <div class="flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Shop PAWLY Essentials</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">16 thoughtfully crafted products across nutrition, play, grooming, apparel, and rest.</p>
+            </div>
+            <span id="product-count" class="font-mono text-mono-md text-on-surface-variant tabular-nums">Showing 16 products</span>
+          </div>
+
+          <!-- Filters Bar -->
+          <div class="rounded-xl bg-warm-beige border border-outline-variant p-5 flex flex-col gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-5 relative flex items-center">
+                <span class="material-symbols-outlined absolute left-4 text-[20px] text-on-surface-variant" aria-hidden="true">search</span>
+                <input id="shop-search" type="search" oninput="applyFilters()" placeholder="Search products by name or ingredient..." class="w-full rounded-full border border-outline-variant bg-surface-container-lowest pl-11 pr-4 py-2.5 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <div class="md:col-span-4">
+                <select id="price-filter" onchange="applyFilters()" aria-label="Filter by price" class="w-full rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="all">All Prices (₹499 – ₹4,299)</option>
+                  <option value="under-800">Under ₹800</option>
+                  <option value="800-1500">₹800 – ₹1,500</option>
+                  <option value="over-1500">Over ₹1,500</option>
+                </select>
+              </div>
+              <div class="md:col-span-3">
+                <select id="sort-select" onchange="applyFilters()" aria-label="Sort products" class="w-full rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="popular">Sort: Popularity</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="category-pills" class="flex flex-wrap items-center gap-2 pt-1">
+              <!-- Populated by script -->
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- Populated cleanly via script from canonical PAWLY catalog -->
+          </div>
+        </div>
+      </section>
+
+      <!-- E. WHY PAWLY? -->
+      <section class="bg-warm-beige py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Why PAWLY?</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Five commitments that guide every product we stock and every service we deliver.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach">
+                <span class="material-symbols-outlined text-[22px]">fact_check</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Carefully Selected Products</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Every item is vetted for safe, non-toxic materials and thoughtful ergonomics.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach">
+                <span class="material-symbols-outlined text-[22px]">verified_user</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Quality You Can Trust</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Clean ingredient labels and durable craftsmanship tested by real pets.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach">
+                <span class="material-symbols-outlined text-[22px]">local_shipping</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Convenient Online Shopping</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Fast pan-India doorstep delivery with effortless reorder and bag tracking.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach">
+                <span class="material-symbols-outlined text-[22px]">pets</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Products for Every Pet</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tailored sizes, formulas, and enrichment for puppies, senior dogs, and indoor cats.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach">
+                <span class="material-symbols-outlined text-[22px]">spa</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Premium Pet Care</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gentle, fear-free salon grooming and everyday wellness guidance in one place.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- F. GROOMING, WELLNESS & APPOINTMENT BOOKING (FULL SERVICES SECTION) -->
+      <section id="services" class="scroll-mt-24 bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-16">
+          <!-- Grooming Promo Banner -->
+          <div class="rounded-xl bg-warm-beige border border-outline-variant overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-6 aspect-[4/3] bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoH5AlpM1NP8l5A2nrqtHKF9Q00FJxfbyUlXw3BvY5jSwwRVaS3MRjGHga8mnNqWnHmuye2jfihtklnV1v_fNfCVBnQORRU6ZtE7J81UO3VfZwEdPJ6CkC6LWlwu6PIjI7kJ1xQPD7eheDCoaDXbOaPTizL0CItm4A6P1pTEjw-Oq4J3ejKA-6jVhwS8kf85x1zFaBuj9wk2dozZzW5WNRlu1V_pyRvruSHqZQ-r19zql-I7aa0K8v" alt="Gentle groomer brushing a fluffy cream poodle in a calm sage studio" class="w-full h-full object-cover" data-stitch-original-src="30c88358d270171f===../../images/grooming_promo.jpg">
+            </div>
+            <div class="lg:col-span-6 p-8 lg:p-12 flex flex-col items-start gap-5">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-soft-peach px-3.5 py-1 text-on-soft-peach font-label text-label-md">
+                Grooming &amp; Wellness Studio
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                Because Looking Good Feels Good.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Calm, one-on-one grooming sessions using botanical oat shampoos, warm hydro-baths, and gentle coat care tailored to your pet&#39;s temperament.
+              </p>
+              <a href="#booking" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Book an Appointment</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Professional Grooming Services (5 cards) -->
+          <div class="flex flex-col gap-8">
+            <div class="max-w-2xl flex flex-col gap-2">
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Professional Grooming Services</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Thoughtful hygiene and coat care performed in quiet, sanitized suites.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
+              <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach"><span class="material-symbols-outlined">bathtub</span></span>
+                <h4 class="font-title text-title-md text-on-surface">Bathing</h4>
+                <p class="font-body text-body-sm text-on-surface-variant">Warm hydro-bath with soothing oatmeal and chamomile cleansers, followed by low-noise blow drying.</p>
+              </article>
+              <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach"><span class="material-symbols-outlined">content_cut</span></span>
+                <h4 class="font-title text-title-md text-on-surface">Hair Trimming</h4>
+                <p class="font-body text-body-sm text-on-surface-variant">Breed-standard scissor styling, sanitary trims, and paw-pad tidying for comfortable movement.</p>
+              </article>
+              <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach"><span class="material-symbols-outlined">pets</span></span>
+                <h4 class="font-title text-title-md text-on-surface">Nail Trimming</h4>
+                <p class="font-body text-body-sm text-on-surface-variant">Precision clipping and smooth filing to prevent snagging and protect your pet&#39;s posture.</p>
+              </article>
+              <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach"><span class="material-symbols-outlined">auto_awesome</span></span>
+                <h4 class="font-title text-title-md text-on-surface">Coat Care</h4>
+                <p class="font-body text-body-sm text-on-surface-variant">Gentle de-shedding, tangle-free conditioning masks, and natural coat-shine misting.</p>
+              </article>
+              <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-3">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-soft-peach text-on-soft-peach"><span class="material-symbols-outlined">clean_hands</span></span>
+                <h4 class="font-title text-title-md text-on-surface">Basic Hygiene</h4>
+                <p class="font-body text-body-sm text-on-surface-variant">Gentle ear-canal wiping, tear-stain cleaning, and soothing paw-butter massage.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Everyday Wellness Essentials -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 rounded-xl overflow-hidden border border-outline-variant aspect-square bg-warm-beige">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBC2Ld3XdpjFMx9GGJH2oJ-HSuCskCQGi68Lu_8-vfWZIiOOLh2jPRt95D2xk4PnZpVjEINBZKyC_5tmEYi8_PKwBYkVd4NutuD-98kukaCVGP9HqWkr6EYPSJbhGL6EaRSw0dODqsaWjx3hZM9IOfL9E_R5cgZRVzzjLvI2ZC-x74P5_ooqdFckOoXq9vgWn4w4-hyeqGWg0EbvoFHghuAORXNXrY2GQfDafapAndC5CNfungDFjf4" alt="PAWLY everyday wellness balms and dental care" class="w-full h-full object-cover" data-stitch-original-src="17636592b2b94a47===../../images/prod_care_balm.jpg">
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Everyday Wellness Essentials</h3>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Consistent home care between salon visits keeps skin calm, teeth clean, and paws protected from hot pavements. We pair every grooming session with practical at-home rituals.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-warm-beige p-5 flex flex-col gap-1.5">
+                  <h4 class="font-title text-title-md text-on-surface">Skin &amp; Paw Hydration</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant">Lick-safe shea butter balms and oat mist sprays for dry urban apartments.</p>
+                </div>
+                <div class="rounded-xl bg-warm-beige p-5 flex flex-col gap-1.5">
+                  <h4 class="font-title text-title-md text-on-surface">Oral &amp; Ear Routine</h4>
+                  <p class="font-body text-body-sm text-on-surface-variant">Enzymatic dental chews and alcohol-free chamomile wipes for weekly upkeep.</p>
+                </div>
+              </div>
+              <div>
+                <a href="#shop" onclick="selectCategory(&#39;Pet Care Essentials&#39;)" class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-6 py-3 font-label text-label-lg text-on-surface hover:bg-warm-beige transition-colors">
+                  <span>Shop Wellness Essentials</span>
+                  <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grooming Packages -->
+          <div id="packages" class="scroll-mt-24 flex flex-col gap-8">
+            <div class="max-w-2xl flex flex-col gap-2">
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Grooming Packages</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Transparent pricing for dogs and cats, with zero hidden add-ons.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              <!-- Basic Grooming -->
+              <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-7 flex flex-col justify-between gap-6">
+                <div class="flex flex-col gap-4">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-headline text-headline-sm text-on-surface">Basic Grooming</h4>
+                    <span class="font-mono text-title-lg text-primary tabular-nums">₹999</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant">Ideal for quick between-season refreshes and short-coated companions.</p>
+                  <ul class="flex flex-col gap-2.5 text-body-sm text-on-surface">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Warm oat shampoo bath &amp; blow dry</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Brush-out &amp; undercoat tidy</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Nail trim &amp; ear wipe</li>
+                  </ul>
+                </div>
+                <a href="#booking" onclick="selectPackage(&#39;Basic Grooming&#39;)" class="w-full text-center rounded-full border border-outline-variant bg-surface px-6 py-3 font-label text-label-lg text-on-surface hover:bg-soft-peach transition-colors">Choose Basic</a>
+              </article>
+
+              <!-- Premium Grooming -->
+              <article class="h-full rounded-xl bg-surface-container-lowest border-2 border-primary p-7 flex flex-col justify-between gap-6">
+                <div class="flex flex-col gap-4">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-soft-peach px-3 py-1 font-label text-label-sm text-on-soft-peach">Most Popular</span>
+                    <span class="font-mono text-title-lg text-primary tabular-nums">₹1,899</span>
+                  </div>
+                  <h4 class="font-headline text-headline-sm text-on-surface">Premium Grooming</h4>
+                  <p class="font-body text-body-md text-on-surface-variant">Full styling and conditioning care for medium to long coats.</p>
+                  <ul class="flex flex-col gap-2.5 text-body-sm text-on-surface">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Everything in Basic Grooming</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Full scissor &amp; clipper styling</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Deep conditioning coat mask</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Sanitary &amp; paw-pad trim</li>
+                  </ul>
+                </div>
+                <a href="#booking" onclick="selectPackage(&#39;Premium Grooming&#39;)" class="w-full text-center rounded-full bg-primary px-6 py-3 font-label text-label-lg text-on-primary hover:bg-primary-container transition-colors">Choose Premium</a>
+              </article>
+
+              <!-- Complete Care Package -->
+              <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-7 flex flex-col justify-between gap-6">
+                <div class="flex flex-col gap-4">
+                  <div class="flex items-center justify-between">
+                    <h4 class="font-headline text-headline-sm text-on-surface">Complete Care Package</h4>
+                    <span class="font-mono text-title-lg text-primary tabular-nums">₹2,799</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant">Head-to-tail spa ritual with dental care, de-shedding, and paw therapy.</p>
+                  <ul class="flex flex-col gap-2.5 text-body-sm text-on-surface">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Everything in Premium Grooming</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>De-shedding &amp; detangling therapy</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Enzymatic teeth brushing</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary">check_circle</span>Shea butter paw &amp; nose massage</li>
+                  </ul>
+                </div>
+                <a href="#booking" onclick="selectPackage(&#39;Complete Care Package&#39;)" class="w-full text-center rounded-full border border-outline-variant bg-surface px-6 py-3 font-label text-label-lg text-on-surface hover:bg-soft-peach transition-colors">Choose Complete Care</a>
+              </article>
+            </div>
+          </div>
+
+          <!-- Appointment Booking Form -->
+          <div id="booking" class="scroll-mt-24 max-w-3xl w-full mx-auto">
+            <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-8 lg:p-10 flex flex-col gap-6">
+              <div class="flex flex-col gap-2">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-lg-mobile lg:text-headline-md text-on-surface">Book a Grooming Appointment</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Request your preferred slot below. Our studio coordinator will call to confirm.</p>
+              </div>
+
+              <form onsubmit="submitBooking(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Pet owner&#39;s name</span>
+                  <input id="book-owner" type="text" required placeholder="e.g. Ananya Sharma" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Contact number</span>
+                  <input id="book-phone" type="tel" required placeholder="+91 98765 43210" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Pet&#39;s name</span>
+                  <input id="book-pet" type="text" required placeholder="e.g. Bruno" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Pet type</span>
+                  <select id="book-type" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>Dog</option>
+                    <option>Cat</option>
+                    <option>Puppy / Kitten</option>
+                  </select>
+                </label>
+                <label class="sm:col-span-2 flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Preferred service</span>
+                  <select id="book-service" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>Basic Grooming (₹999)</option>
+                    <option>Premium Grooming (₹1,899)</option>
+                    <option>Complete Care Package (₹2,799)</option>
+                    <option>Bathing &amp; Coat Refresh</option>
+                    <option>Nail &amp; Hygiene Trim</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Preferred date</span>
+                  <input id="book-date" type="date" required class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface">Preferred time</span>
+                  <select id="book-time" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>10:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>02:30 PM</option>
+                    <option>04:30 PM</option>
+                  </select>
+                </label>
+                <div class="sm:col-span-2 pt-2">
+                  <button type="submit" class="w-full rounded-full bg-primary px-7 py-3.5 text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+                    Book Now
+                  </button>
+                </div>
+              </form>
+
+              <div id="booking-confirmation" hidden class="rounded-lg bg-warm-beige border border-outline-variant p-5 text-body-md text-on-surface"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- G. ADOPTION SECTION -->
+      <section class="bg-warm-beige py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="max-w-xl flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Find a Friend. Give a Home.</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">We partner with verified animal welfare shelters to connect loving families with rescued dogs and cats ready for their forever home.</p>
+            </div>
+            <a href="../adoption/Adoption.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-on-primary hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap self-start md:self-auto">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View Pets</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxaPGnrlx7ABBc-D9hBR_iYJiDTDvWNLXPfRBMFtZbklAL-qcsq8LmkMAIDADlWtmRGiy_omE_Rhdu96r0cF74CweYfZUxHnCS7Ptt4qbVt2A7YkbbOGUwpoIXUzduwU_AoKTCm3CzAZpRkISHL2fs9VMRASJ4w-g-qquDLJS75-5Plt82laL8kFOJ_C8GiAHwYD1tYaRzX9Kb8qBJ2SoyDrU0DwhCsEzQQp9qEBHQwbOGoik" alt="Milo, 8-month-old Beagle mix" class="w-full h-full object-cover" data-stitch-original-src="4be44908fa49348c===../../images/pet_adopt_1.jpg">
+              </div>
+              <div class="p-5 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Milo</h3>
+                  <span class="rounded-full bg-soft-peach px-2.5 py-0.5 font-label text-label-sm text-on-soft-peach">8 Months</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Beagle Mix • Male • Gentle &amp; curious</p>
+              </div>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-ZrN8Gp4ThkYV1CfgldakvjxamrGxu4l5L2lcAHEi9bYWmoSOLeviEPf7VjoWpVvNao8sTUKtl7FPploQTAlazKB0FkQPL_gpJmNW3r5_8v3QkopKAYVIgIhCrZu-S4C4nKjHFY32fllj__25BkfzNwXClwHocoO3mn4WDJfBSCSHwN5noTDqAe_20gDRiOFFhY2TU_rgaGpHYUQn2TvmnUYcuB8TILnTDQvlvHxCqj94vOo" alt="Ginger, 2-year-old Domestic Shorthair cat" class="w-full h-full object-cover" data-stitch-original-src="1db37c503367dd46===../../images/pet_adopt_2.jpg">
+              </div>
+              <div class="p-5 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Ginger</h3>
+                  <span class="rounded-full bg-soft-peach px-2.5 py-0.5 font-label text-label-sm text-on-soft-peach">2 Years</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Domestic Shorthair • Female • Sun-loving</p>
+              </div>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWv2dZOiOahFUMJtzzn9yiI1goWHQN9FWMQJe2xA_2JHp2fn2pfTEge2HtE44mSJwHaLMxaR-_cmaE8a96QuKUrliZL8FWZE30IRKJYINCJ_ZdoGrD_L3ZktbiBA0c4wTro4M_iSvCoq4pGV6AwAJnhZQGQAc9uS2hThd7u_Qam06lMmXDS5JIEkPuQLTCA1ajVa9skeRPP6oX8WhpKQOAmiUcmDpnXIKBfvY60S7e5TvBgw" alt="Bruno, 1-year-old Dachshund" class="w-full h-full object-cover" data-stitch-original-src="0da9d649f17221bd===../../images/pet_adopt_3.jpg">
+              </div>
+              <div class="p-5 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Bruno</h3>
+                  <span class="rounded-full bg-soft-peach px-2.5 py-0.5 font-label text-label-sm text-on-soft-peach">1 Year</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dachshund • Male • Playful &amp; loyal</p>
+              </div>
+            </article>
+
+            <article class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLH74bICFm7sQCC_2njTF5XwQMNTGiWDfSz5kouRDZVvZtzb9sA1zPiu5WIbIvL2Fs7EoMpY1Qw-NtTLKWavZWGg9BhbXjewfQR546aOgYmTBf0xDq9re0xaFvnH_1CZ6blx6NjEuFG6FTTTt83MsbIASW4jrbT4Bj3OtTscvEBpHXNcoUqCvvnNnN7lBYC5AeMSAciWt85fRWuQI-hNO1J2IjBJSWqEyCH_9AW4rizNf6DtE" alt="Misty, 3-year-old British Shorthair" class="w-full h-full object-cover" data-stitch-original-src="213bb3c16ba32f97===../../images/pet_adopt_4.jpg">
+              </div>
+              <div class="p-5 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Misty</h3>
+                  <span class="rounded-full bg-soft-peach px-2.5 py-0.5 font-label text-label-sm text-on-soft-peach">3 Years</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">British Shorthair • Female • Calm &amp; affectionate</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- H. COMMUNITY SECTION -->
+      <section class="bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 flex flex-col items-start gap-5">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+                More Than a Store. A Community of Pet Lovers.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Share weekend park stories, swap nutrition tips, ask behaviour questions, and celebrate milestones with thousands of thoughtful pet parents.
+              </p>
+              <a href="../community/Community.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-7 py-3.5 text-on-surface hover:bg-warm-beige transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore the Community</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-6 rounded-xl overflow-hidden border border-outline-variant aspect-[16/10] bg-warm-beige">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmbEzSEttAxU3vLojO56gl1ufqlwWDdqNBZaYwK6_38RFW29mp9dGPZTWU77o5KpfTtPdWAm0pF6i6xO3c5cDuCz6QubvySjG6N06X18L2T6hZpKqWngT051_JFZflxEW29B7rfOZbmOpdb4Jd74KhAfFJqhw3Yy9QLTt7Lhx4JWNfmLepjaGYpKsM7cHLQuEA-c_u-SbwPVQ9E9SEwbyZ2shZ_8EHkhkSG1pLpYD2CVivYogSosbM" alt="Pet parents relaxing with their dog and cat in a sunlit home" class="w-full h-full object-cover" data-stitch-original-src="b9f2ae044ea582e9===../../images/about_lifestyle.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- I. CUSTOMER REVIEWS -->
+      <section class="bg-warm-beige py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-10">
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Loved by Pet Parents</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Real stories from families who trust PAWLY every day.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-1 text-secondary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  &#34;The Sage Bouclé Orthopedic Bed actually matches our living room, and our Indie dog Leo hasn&#39;t left it since it arrived.&#34;
+                </p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rhea &amp; Kabir M.</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bengaluru</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-1 text-secondary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  &#34;My rescue cat Coco used to hate grooming, but PAWLY&#39;s calm studio team made her bath and nail trim completely stress-free.&#34;
+                </p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Meera Nair</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mumbai</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-1 text-secondary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  &#34;The PAWLY Blog helped us prep our apartment before bringing home our puppy. Honest advice and zero clutter.&#34;
+                </p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Arjun Verma</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">New Delhi</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- J. NEWSLETTER -->
+      <section class="bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="rounded-xl bg-primary px-8 py-12 lg:px-14 lg:py-16 text-on-primary flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="max-w-xl flex flex-col gap-2">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary text-balance">
+                Stay Updated. Keep Those Tails Wagging.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/90">
+                Get weekly pet care guides, new product drops, and community adoption highlights.
+              </p>
+            </div>
+            <form onsubmit="handleNewsletter(event, &#39;home-newsletter-msg&#39;)" class="w-full max-w-md flex flex-col gap-2">
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input type="email" required placeholder="Enter your email address" aria-label="Email address" class="flex-1 rounded-full border border-on-primary/25 bg-surface-container-lowest px-5 py-3 text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-soft-peach">
+                <button type="submit" class="rounded-full bg-soft-peach px-6 py-3 text-on-soft-peach font-label text-label-lg hover:bg-surface-container-lowest transition-colors duration-state-change whitespace-nowrap">
+                  Subscribe
+                </button>
+              </div>
+              <p id="home-newsletter-msg" hidden class="font-body text-body-sm text-soft-peach">Thank you for joining the PAWLY newsletter!</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SHARED FOOTER -->
+    <footer class="bg-warm-beige border-t border-outline-variant pt-14 pb-8">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <a href="#top" class="flex items-center gap-2.5">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary text-on-primary">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+              </span>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">PAWLY</span>
+            </a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs">
+              Because They Deserve the Best. Premium pet essentials, gentle grooming, responsible adoption, and a caring community.
+            </p>
+            <div class="flex flex-col gap-1.5 pt-1 text-body-sm text-on-surface-variant">
+              <a href="mailto:work.reaanshkothari@gmail.com" class="inline-flex items-center gap-2 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-primary">mail</span>
+                <span>work.reaanshkothari@gmail.com</span>
+              </a>
+              <a href="tel:9820630814" class="inline-flex items-center gap-2 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px] text-primary">call</span>
+                <span class="font-mono">9820630814</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Quick Links</h3>
+            <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+              <li><a href="#top" class="hover:text-primary">Home</a></li>
+              <li><a href="../about/AboutUs.html" class="hover:text-primary">About Us</a></li>
+              <li><a href="../journal/Journal.html" class="hover:text-primary">The PAWLY Blog</a></li>
+              <li><a href="../community/Community.html" class="hover:text-primary">Pet Community</a></li>
+              <li><a href="../adoption/Adoption.html" class="hover:text-primary">Pet Adoption</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Shop</h3>
+            <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+              <li><a href="#shop" onclick="selectCategory(&#39;Pet Food&#39;)" class="hover:text-primary">Pet Food</a></li>
+              <li><a href="#shop" onclick="selectCategory(&#39;Toys&#39;)" class="hover:text-primary">Toys</a></li>
+              <li><a href="#shop" onclick="selectCategory(&#39;Accessories&#39;)" class="hover:text-primary">Accessories</a></li>
+              <li><a href="#shop" onclick="selectCategory(&#39;Beds &amp; Furniture&#39;)" class="hover:text-primary">Beds &amp; Furniture</a></li>
+              <li><a href="#shop" onclick="selectCategory(&#39;Pet Clothing&#39;)" class="hover:text-primary">Pet Clothing</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Services &amp; Support</h3>
+            <ul class="flex flex-col gap-2 text-body-sm text-on-surface-variant">
+              <li><a href="#services" class="hover:text-primary">Professional Grooming</a></li>
+              <li><a href="#packages" class="hover:text-primary">Grooming Packages</a></li>
+              <li><a href="#booking" class="hover:text-primary">Book Appointment</a></li>
+              <li><a href="../contact/ContactUs.html" class="hover:text-primary">Contact Us</a></li>
+              <li><a href="../contact/ContactUs.html#faq" class="hover:text-primary">FAQs</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Newsletter</h3>
+            <form onsubmit="handleNewsletter(event, &#39;footer-newsletter-msg&#39;)" class="flex flex-col gap-2">
+              <input type="email" required placeholder="Email address" aria-label="Footer newsletter email" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="submit" class="rounded-full bg-primary px-4 py-2 text-on-primary font-label text-label-md hover:bg-primary-container transition-colors">Subscribe</button>
+              <span id="footer-newsletter-msg" hidden class="font-body text-body-sm text-primary">Subscribed!</span>
+            </form>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-on-surface-variant">
+          <p>© 2026 PAWLY Pet Lifestyle Pvt. Ltd. All rights reserved.</p>
+          <div class="flex items-center gap-6">
+            <a href="../contact/ContactUs.html#faq" class="hover:text-primary">Privacy Policy</a>
+            <a href="../contact/ContactUs.html#faq" class="hover:text-primary">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- INTERACTIVE DRAWERS & MODALS -->
+  <dialog id="cart-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="cart-drawer-title" class="ml-auto mr-0 my-0 h-full max-h-screen w-full max-w-md bg-surface-container-lowest border-l border-outline-variant p-6 text-on-surface backdrop:bg-on-surface/40">
+    <div class="h-full flex flex-col justify-between gap-4">
+      <header class="flex items-center justify-between pb-4 border-b border-outline-variant">
+        <h2 id="cart-drawer-title" class="font-headline text-headline-sm text-on-surface">Your Shopping Bag</h2>
+        <button type="button" onclick="document.getElementById(&#39;cart-drawer&#39;).close()" aria-label="Close bag" class="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-warm-beige">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+      <div id="cart-items" class="flex-1 overflow-y-auto flex flex-col gap-3 py-2"></div>
+      <footer class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md text-on-surface">Subtotal</span>
+          <span id="cart-subtotal" class="font-mono text-mono-md text-primary tabular-nums">₹0</span>
+        </div>
+        <button type="button" onclick="showToast(&#39;Demo checkout preview — no real payment processed.&#39;)" class="w-full rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+          Proceed to Checkout
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="wishlist-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="wishlist-drawer-title" class="ml-auto mr-0 my-0 h-full max-h-screen w-full max-w-md bg-surface-container-lowest border-l border-outline-variant p-6 text-on-surface backdrop:bg-on-surface/40">
+    <div class="h-full flex flex-col gap-4">
+      <header class="flex items-center justify-between pb-4 border-b border-outline-variant">
+        <h2 id="wishlist-drawer-title" class="font-headline text-headline-sm text-on-surface">Saved Wishlist</h2>
+        <button type="button" onclick="document.getElementById(&#39;wishlist-drawer&#39;).close()" aria-label="Close wishlist" class="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-warm-beige">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+      <div id="wishlist-items" class="flex-1 overflow-y-auto flex flex-col gap-3 py-2"></div>
+    </div>
+  </dialog>
+
+  <dialog id="search-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="search-modal-title" class="w-full max-w-lg rounded-xl bg-surface-container-lowest border border-outline-variant p-6 text-on-surface shadow-xl backdrop:bg-on-surface/40">
+    <header class="flex items-center justify-between pb-4 border-b border-outline-variant">
+      <h2 id="search-modal-title" class="font-headline text-headline-sm text-on-surface">Search PAWLY</h2>
+      <button type="button" onclick="document.getElementById(&#39;search-modal&#39;).close()" aria-label="Close search" class="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-warm-beige">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+    <div class="py-4 flex flex-col gap-4">
+      <input id="global-search-input" type="search" oninput="renderGlobalSearch(this.value)" placeholder="Search kibble, beds, collars, shampoo..." class="w-full rounded-full border border-outline-variant bg-surface px-5 py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      <div id="global-search-results" class="max-h-72 overflow-y-auto flex flex-col gap-2"></div>
+    </div>
+  </dialog>
+
+  <dialog id="account-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="account-modal-title" class="w-full max-w-md rounded-xl bg-surface-container-lowest border border-outline-variant p-6 text-on-surface shadow-xl backdrop:bg-on-surface/40">
+    <header class="flex items-center justify-between pb-4 border-b border-outline-variant">
+      <h2 id="account-modal-title" class="font-headline text-headline-sm text-on-surface">Sign In to PAWLY</h2>
+      <button type="button" onclick="document.getElementById(&#39;account-modal&#39;).close()" aria-label="Close account" class="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-warm-beige">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+    <div id="account-login-view" class="py-5 flex flex-col gap-4">
+      <p class="font-body text-body-sm text-on-surface-variant">Sign in to manage your orders, wishlist, and grooming appointments. Sign-in details are sent to <span class="text-on-surface font-title">work.reaanshkothari@gmail.com</span>.</p>
+      <form onsubmit="submitAccountLogin(event)" class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Full Name</span>
+          <input id="login-name" type="text" required placeholder="Your name" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Email Address</span>
+          <input id="login-email" type="email" required placeholder="you@example.com" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Password</span>
+          <input id="login-password" type="password" required placeholder="Enter password" class="rounded-DEFAULT border border-outline-variant bg-surface px-4 py-2.5 text-body-md text-on-surface">
+        </label>
+        <button type="submit" class="mt-1 w-full rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">Sign In</button>
+      </form>
+    </div>
+    <div id="account-signed-in-view" hidden class="py-5 flex flex-col gap-4">
+      <div class="rounded-lg bg-warm-beige p-4 flex items-center gap-3">
+        <span id="account-avatar" class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-on-primary font-title text-title-md">PA</span>
+        <div>
+          <p id="account-user-name" class="font-title text-title-md text-on-surface"></p>
+          <p id="account-user-email" class="font-body text-body-sm text-on-surface-variant"></p>
+        </div>
+      </div>
+      <div id="account-login-confirm" class="rounded-lg bg-surface border border-outline-variant p-3.5 text-body-sm text-on-surface"></div>
+      <button type="button" onclick="signOutAccount()" class="self-start rounded-full border border-outline-variant px-5 py-2 font-label text-label-md text-on-surface hover:bg-warm-beige transition-colors">Sign Out</button>
+    </div>
+  </dialog>
+
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="ml-auto mr-0 my-0 h-full max-h-screen w-full max-w-xs bg-surface-container-lowest border-l border-outline-variant p-6 text-on-surface backdrop:bg-on-surface/40">
+    <header class="flex items-center justify-between pb-4 border-b border-outline-variant">
+      <h2 id="mobile-nav-title" class="font-headline text-headline-sm text-on-surface">PAWLY Menu</h2>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close menu" class="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-warm-beige">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </header>
+    <nav class="py-4 flex flex-col gap-3">
+      <a href="#top" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="font-title text-title-md text-primary py-1.5">Home</a>
+      <a href="#shop" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="font-title text-title-md text-on-surface py-1.5">Shop</a>
+      <a href="#services" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="font-title text-title-md text-on-surface py-1.5">Services</a>
+      <a href="../adoption/Adoption.html" class="font-title text-title-md text-on-surface py-1.5">Adoption</a>
+      <a href="../community/Community.html" class="font-title text-title-md text-on-surface py-1.5">Community</a>
+      <a href="../journal/Journal.html" class="font-title text-title-md text-on-surface py-1.5">Blog</a>
+      <a href="../about/AboutUs.html" class="font-title text-title-md text-on-surface py-1.5">About Us</a>
+      <a href="../contact/ContactUs.html" class="font-title text-title-md text-on-surface py-1.5">Contact</a>
+    </nav>
+  </dialog>
+
+  <dialog id="product-detail-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="detail-title" class="w-full max-w-2xl rounded-xl bg-surface-container-lowest border border-outline-variant p-6 text-on-surface shadow-xl backdrop:bg-on-surface/40">
+    <div id="product-detail-content"></div>
+  </dialog>
+
+  <div id="toast-banner" hidden class="fixed bottom-6 right-6 z-50 rounded-full bg-on-surface px-5 py-3 text-surface font-body text-body-sm shadow-lg"></div>
+
+  <script data-stitch-original-script="b20cc3fdc33fa787===../../images/prod_food_kibble.jpg|||011cf72703c81186===../../images/prod_food_salmon.jpg|||b20cc3fdc33fa787===../../images/prod_food_kibble.jpg|||66c85a66e165b793===../../images/prod_toy_rope.jpg|||30d5d57a2ae3def9===../../images/prod_toy_cat.jpg|||66c85a66e165b793===../../images/prod_toy_rope.jpg|||21a78bcb3f6c9577===../../images/prod_acc_collar.jpg|||ebcf28ab39e1f013===../../images/prod_acc_harness.jpg|||ab3ec9ff06a45c2d===../../images/prod_groom_shampoo.jpg|||2ef1a24a9681c3ec===../../images/prod_groom_brush.jpg|||89881f926d3b5713===../../images/prod_bed_linen.jpg|||fffc13a03d7688ec===../../images/prod_bed_sofa.jpg|||d8b06c2866611a4e===../../images/prod_cloth_sweater.jpg|||fbc62de3e4d06638===../../images/prod_cloth_bandana.jpg|||17636592b2b94a47===../../images/prod_care_balm.jpg|||17636592b2b94a47===../../images/prod_care_balm.jpg">
+    const PAWLY_CATALOG = [
+      { id: 'p1', name: 'Meadow Grain-Free Dog Kibble', category: 'Pet Food', price: 1499, rating: 4.9, pop: 98, desc: 'Slow-baked salmon & sweet potato blend for sensitive tummies.', details: 'Formulated by veterinary nutritionists with 65% wild-caught salmon, prebiotic chicory root, and zero artificial fillers. Ideal for adult dogs of all breeds.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDgu6hoS_cNoOPJ6djnewdLfsCyfJP0QhAkO7SYqKjjyWmR88h77lgW5zTBc6F5CzTgvK7vV4e__AunAY41KoAqW5wiBXKFeyt0ALx-NYZVfDN3c_r0829t-M3Q_8_Gmuov5CPvYXL8y1L-UreSeWpXLjVTr83aCbpMOy5_KT8SnGzPVlI_VdPveU9MjBdDhDSgEOAJAr4wHZohFS9s6qQ0PhGytnar1FT15Ft2LaMRBR751lb5TLH-LPI' },
+      { id: 'p2', name: 'Wild Salmon & Oat Cat Feast', category: 'Pet Food', price: 899, rating: 4.8, pop: 94, desc: 'Hydrating gourmet wet meal crafted with real wild-caught salmon.', details: 'Rich in Omega-3 fatty acids and taurine to support coat shine and heart health. Pack of 6 BPA-free tins.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAtsQaFBN6FX2p6zVhO_JPkum0V91IFjxi0JyS_sB1t0gxjt7lbNjsEYhUCX_nynx3R8KwxXC_zgPMTed3uspjSI_pR2ROqIakc06BGWV9XoJ_ekHrbK4MeUjS_73SEbnTSywQHhpf1lsGY0SvzkwhhK7U9zBR9d_S-zGQotqv6fR1H-Ocw61vd-fYgc_DpdAmbjc5n9KCiREsiyagHMlkVTUrMrPWwjYRsEoIvWkOMuRfy92oNZYpf9kg' },
+      { id: 'p9', name: 'Himalayan Yak Milk Chew Bars', category: 'Pet Food', price: 699, rating: 4.7, pop: 89, desc: 'Long-lasting natural protein chew that keeps dogs happily occupied.', details: 'Handcrafted from skimmed yak and cow milk with a pinch of lime juice. Lactose-friendly and grain-free.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDgu6hoS_cNoOPJ6djnewdLfsCyfJP0QhAkO7SYqKjjyWmR88h77lgW5zTBc6F5CzTgvK7vV4e__AunAY41KoAqW5wiBXKFeyt0ALx-NYZVfDN3c_r0829t-M3Q_8_Gmuov5CPvYXL8y1L-UreSeWpXLjVTr83aCbpMOy5_KT8SnGzPVlI_VdPveU9MjBdDhDSgEOAJAr4wHZohFS9s6qQ0PhGytnar1FT15Ft2LaMRBR751lb5TLH-LPI' },
+      { id: 'p3', name: 'Organic Cotton Braided Tug Rope', category: 'Toys', price: 549, rating: 4.7, pop: 91, desc: 'Gentle on teeth and gums, dyed with natural botanical pigments.', details: '100% unbleached cotton rope tightly braided for interactive tug-of-war and natural dental flossing.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAwFM2u68_XEtAyVOUg3aEGX7xe6R7z818Nphs7FDQ6ipco5C2GooTXK3QfYUOiPZ7eJay5AhPn9-1HHuBrNm5dfzga_O2YQ-EwXjtNrtWQl_v4Oq_zr5Hkm5N8amnQTAcakMp-A1QbDxyJDdX2sqG2v5QUiNDXm3dX6s9onwZSXvMwUFa3rQ3s095BrkIai5qbel7DzlOhiR3S_pZ-mTn6za9rucIMy4bKb0YPvh8GWvTNDns0Zg' },
+      { id: 'p4', name: 'Beechwood Felt Teaser Wand', category: 'Toys', price: 649, rating: 4.9, pop: 96, desc: 'Interactive feather-free wand with handcrafted wool felt mice.', details: 'Encourages healthy indoor hunting instincts for cats without plastic bells or synthetic dyes.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAmhO3zsaRu9za0dbV7fntc3gyv65GfntAaHyTmvQOwiIxEHKfgqD8MHBZY_GSNrNYs5RdeE1cwkp-S79dH9I82uPZMwc_2lcmuOino6D9rOlOlWDXsgLwGST4QTZWQ3HQHWqlyJfQ_exUN3rSRJztkEYbbZ274Vu9lN78pPgSCoWMvFQCWI7hcvLDUrnC0iJVC7PdnspVJBWu6omEztv1Yzx8edTXyRztAeN_mv9T02_nDKVs' },
+      { id: 'p10', name: 'Foraging Snuffle Mat', category: 'Toys', price: 1099, rating: 4.8, pop: 87, desc: 'Sensory nose-work mat that slows down fast eaters.', details: 'Machine-washable organic fleece strips sewn onto a non-slip cotton canvas base.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAwFM2u68_XEtAyVOUg3aEGX7xe6R7z818Nphs7FDQ6ipco5C2GooTXK3QfYUOiPZ7eJay5AhPn9-1HHuBrNm5dfzga_O2YQ-EwXjtNrtWQl_v4Oq_zr5Hkm5N8amnQTAcakMp-A1QbDxyJDdX2sqG2v5QUiNDXm3dX6s9onwZSXvMwUFa3rQ3s095BrkIai5qbel7DzlOhiR3S_pZ-mTn6za9rucIMy4bKb0YPvh8GWvTNDns0Zg' },
+      { id: 'p5', name: 'Sage Vegan Leather Collar', category: 'Accessories', price: 1199, rating: 4.9, pop: 95, desc: 'Supple plant-based leather with solid brushed brass hardware.', details: 'Water-resistant, lightweight, and fitted with a D-ring for ID tags. Adjustable across 5 sizing holes.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD3X0LUJ52SzUOptULYAoxRj3PqdBYBYs-wdUFD82RkWojKJeShfoXHm6OsqxJ3OCwdKp0KunyTOnBhfO9rfkKaF3mvdEe7eeXH09X1H_7xobf3teWiZ2K5ySFcW4lVfu7WsHdmqhVSo6P8zo_Tm8jN_H5N81zDpsjJm7EKL9gIN1xuaggAwTdxfamPyM8WUX8Zsk7C4AOdqRzoN2SzYwWrrmEywmqx2eGQNZ7gtP4mnLx1fCma1x3w' },
+      { id: 'p11', name: 'Soft Peach Everyday Harness Set', category: 'Accessories', price: 1599, rating: 4.9, pop: 93, desc: 'No-pull ergonomic chest harness with matching 1.5m leash.', details: 'Breathable padded webbing distributes pressure evenly across the chest rather than the neck.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBH8oCqMOJL63yRzqeCVOQzfEtpMlNIjcGclzrSEWNi_GkD-LKj4TdHppp_6ya3AFDf1w8zdntnZR9aiyAUCFUD4VvooBmuxPkvrxNJJqo05CN-JRfimbY84_dBNfgCFLnkcX6znVjUZmXHk_SocyXnVs7QZoFQBajg-IrqO_S12hg3aDSJL9sFEphETKv5tCgaiMzkStIhKFDbxLfDqYexiY4UMuFUw6nKxMAFvxja-EHuXRKdS4-0-co' },
+      { id: 'p6', name: 'Oatmeal & Chamomile Pet Wash', category: 'Grooming Products', price: 749, rating: 4.8, pop: 92, desc: 'pH-balanced soothing botanical cleanser for sensitive coats.', details: 'Sulfate-free, paraben-free formula with colloidal oatmeal and aloe vera. Safe for puppies and kittens.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDmYpwyRhKf-cKACvFxIczEVGQw4o8-YRBLXLH_s7mhRudaDAhZ1oSu1Ly0_h89-aQWM3c6LBuhcmAivJ9-mL4BGcmL4YJhgtQOEw0GuA5UMHSCrmTJ8XNH67n0h3GxUOrX8naDnYiJkBJEJ9-uOZhpmvJyJZOZdcrYIDghWo0Mwxvy4rPLNOG2djWyYEiqfteoUDMjjfwC6wAXM0f3V099WiGiM2b_wdP_h9mgm5LLHNKIcbkUDexYffxjnA' },
+      { id: 'p12', name: 'Bamboo Slicker Brush & Clipper Kit', category: 'Grooming Products', price: 949, rating: 4.7, pop: 85, desc: 'Ergonomic bamboo grooming brush paired with precision nail clippers.', details: 'Rounded stainless pins gently lift loose undercoat without scratching delicate skin.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDUoiSDmzIewTNbh0lilz7lQpVuptvzJiyDXSFUsn4kdn-GPQLX7O-nLWyfm95cweRL-BiDjtRGPaXlUaQCFzOGKRl_th78YXcGqpBnYE5Filp0YCXmHJ_rUFLXiZ0X9qwgEm6fDbceY-yBfccesylxN1vvStzG_j7PpECOWXXd9LFVtEST9yD0qnsq4wz27UCXzExUGpWpfrIq76wsBwfGKFp_qjEN0wsRLuKecY8zvVX3trj03-1s3r0' },
+      { id: 'p7', name: 'Sage Bouclé Orthopedic Bed', category: 'Beds & Furniture', price: 3499, rating: 5.0, pop: 99, desc: 'Memory-foam bolster bed with removable washable cream cover.', details: 'Dual-layer orthopedic foam relieves joint pressure while blending seamlessly into modern living rooms.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA_Gp4QOyW6Ix6efYFzQoWc7VpPQaN_qFaMd63f-9EFVZdOpclN8cjdHsOQw5Noe13QnDyYojJRBV1Yu4NO14uyVGfR3p12P9rhJ1ELWxOGOwlUE_lNZi1vKe-rSmui00APiOwOCK6tq8TRPu6BomtQMXkOhVIRktYoCZZ3J69RrG2hYl66gTGCKXrFPrD28LGg4Vzd_52SADnJNBH-F-6uvoSx8mwGWDUwePiMcKNVvItixGqgJUOP' },
+      { id: 'p13', name: 'Elevated Oak Pet Sofa Lounger', category: 'Beds & Furniture', price: 4299, rating: 4.9, pop: 88, desc: 'Solid oak frame with plush warm-beige linen cushion.', details: 'Raised 14cm off the floor to improve airflow and keep pets off cold tiles.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBsTIpjMRKpb8-hPkBgKRI-KEr_ZpYZq2E1sr80LquURzipUmjzk92glTlppbn9WJ9k5iaouSJl2YdMWzcl-qtsNxnfMvPXL0udkGv_FT6ICKiq6pjg1oFBz0mNAFDBeRTbwp7tV9YFKAid24w12H9ZVmRheabcjlZQaxXQzjCDgameb17QPnumL3vQCm9ni2VW1mrJiA3HAVkVtONm6Sak2AFEEGlWp-JzV4dprPcHC547YHxl' },
+      { id: 'p8', name: 'Heritage Cable-Knit Sweater', category: 'Pet Clothing', price: 1299, rating: 4.8, pop: 90, desc: 'Soft breathable cotton-knit pullover for crisp morning walks.', details: 'Stretchable ribbed cuffs and harness-leash opening at the back for effortless layering.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBOROPtd9MgHI9OuZgsKvGhAta80uyflT-OdQrNyu5cj2QlnJFm2P9iLN-WyYR56SNn3CywJnCqYsIfPZ6IZxI4qDly63cqqB5ILG1p4dILpTOubqeJgxGSJgQmWlpY2yZxn4jytKD-Jk971kz3zpVh-UcxkPXUWSbC0d0frvGZJ_Pw6afyGBp2glSeOjkzsduHLdOUdyvWCp_DmWmVTS4vE5eeb3FYmb7gojbXgY7_1EA8yTyqVg0vbeyE' },
+      { id: 'p14', name: 'Soft Peach Linen Bandana', category: 'Pet Clothing', price: 499, rating: 4.7, pop: 84, desc: 'Lightweight organic linen neckerchief with subtle paw embroidery.', details: 'Pre-washed for extra softness. Ties comfortably without bulky knots.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB0iRTRQwDdSh_J6ifygL51f4Wy9AwujVZ7jKC4JDeXqmH8o8lnykvu3HESN5ovBbpp6Bylx4syfv6j6ftEymCxOJFdYyUxnS0ElWNtrGzA4vVdC4O4Y_Hh4pClEd7OPbOMJuotSEIsVtdB3kQRF2OfJZ0PGH9KDtJk7k2T2_HVhQ7J7fekZqR5JURWVAqEMTC0mW-kssW7DEsncYVlbEYnpnq4oT7t6ijzrIUig9RTaNUZs2673qpG37Jojw' },
+      { id: 'p15', name: 'Organic Shea Paw Butter Balm', category: 'Pet Care Essentials', price: 599, rating: 4.9, pop: 94, desc: 'Lick-safe beeswax and shea butter balm for dry paws and noses.', details: 'Fast-absorbing hydration that protects pads from hot pavements and dry winter air.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBC2Ld3XdpjFMx9GGJH2oJ-HSuCskCQGi68Lu_8-vfWZIiOOLh2jPRt95D2xk4PnZpVjEINBZKyC_5tmEYi8_PKwBYkVd4NutuD-98kukaCVGP9HqWkr6EYPSJbhGL6EaRSw0dODqsaWjx3hZM9IOfL9E_R5cgZRVzzjLvI2ZC-x74P5_ooqdFckOoXq9vgWn4w4-hyeqGWg0EbvoFHghuAORXNXrY2GQfDafapAndC5CNfungDFjf4' },
+      { id: 'p16', name: 'Botanical Dental & Ear Care Duo', category: 'Pet Care Essentials', price: 849, rating: 4.8, pop: 86, desc: 'Gentle enzymatic dental chews and chamomile ear wipes.', details: 'Supports daily oral hygiene and clean ears without harsh alcohol or synthetic fragrance.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBC2Ld3XdpjFMx9GGJH2oJ-HSuCskCQGi68Lu_8-vfWZIiOOLh2jPRt95D2xk4PnZpVjEINBZKyC_5tmEYi8_PKwBYkVd4NutuD-98kukaCVGP9HqWkr6EYPSJbhGL6EaRSw0dODqsaWjx3hZM9IOfL9E_R5cgZRVzzjLvI2ZC-x74P5_ooqdFckOoXq9vgWn4w4-hyeqGWg0EbvoFHghuAORXNXrY2GQfDafapAndC5CNfungDFjf4' }
+    ];
+
+    const CATEGORIES = ['All', 'Pet Food', 'Toys', 'Accessories', 'Grooming Products', 'Beds & Furniture', 'Pet Clothing', 'Pet Care Essentials'];
+    let activeCategory = 'All';
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      if (catParam && CATEGORIES.includes(catParam)) activeCategory = catParam;
+    } catch (e) {}
+
+    function readStore(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+    }
+    function writeStore(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let cart = readStore('pawly_cart', []);
+    let wishlist = readStore('pawly_wishlist', []);
+
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    function updateBadges() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalQty;
+      const wBadge = document.getElementById('wishlist-badge');
+      wBadge.textContent = wishlist.length;
+      wBadge.hidden = wishlist.length === 0;
+    }
+
+    function renderCategoryPills() {
+      document.getElementById('category-pills').innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" onclick="selectCategory('${cat}')" class="rounded-full px-4 py-1.5 font-label text-label-md transition-colors ${active ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-soft-peach'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('shop-search').value.trim().toLowerCase();
+      const priceVal = document.getElementById('price-filter').value;
+      const sortVal = document.getElementById('sort-select').value;
+
+      let list = PAWLY_CATALOG.filter(p => {
+        if (activeCategory !== 'All' && p.category !== activeCategory) return false;
+        if (q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q) && !p.category.toLowerCase().includes(q)) return false;
+        if (priceVal === 'under-800' && p.price >= 800) return false;
+        if (priceVal === '800-1500' && (p.price < 800 || p.price > 1500)) return false;
+        if (priceVal === 'over-1500' && p.price <= 1500) return false;
+        return true;
+      });
+
+      if (sortVal === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sortVal === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => b.pop - a.pop);
+
+      document.getElementById('product-count').textContent = `Showing ${list.length} product${list.length === 1 ? '' : 's'}`;
+      renderProducts(list);
+    }
+
+    function renderProducts(list) {
+      const grid = document.getElementById('shop-products-grid');
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="col-span-full rounded-xl bg-warm-beige p-10 text-center font-body text-body-lg text-on-surface-variant">No products match your current filters. Try clearing your search or selecting All categories.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const wished = wishlist.includes(p.id);
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-xl bg-surface-container-lowest border border-outline-variant p-4 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform duration-state-change">
+            <div class="flex flex-col gap-3">
+              <div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-low cursor-pointer" onclick="openProductDetail('${p.id}')">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                <button type="button" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" aria-label="Toggle wishlist for ${p.name}" class="absolute top-2.5 right-2.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-soft-peach transition-colors">
+                  <span class="material-symbols-outlined text-[18px] ${wished ? 'text-error' : ''}" style="${wished ? "font-variation-settings: 'FILL' 1;" : ''}">favorite</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-warm-beige px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant">${p.category}</span>
+                <span class="inline-flex items-center gap-1 font-mono text-label-sm text-on-surface tabular-nums">
+                  <span class="material-symbols-outlined text-[15px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>${p.rating}
+                </span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <button type="button" onclick="openProductDetail('${p.id}')" class="text-left font-title text-title-md text-on-surface hover:text-primary transition-colors">${p.name}</button>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${p.desc}</p>
+              </div>
+            </div>
+            <div class="pt-2 flex items-center justify-between gap-3">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">${formatINR(p.price)}</span>
+              <button type="button" onclick="addToCart('${p.id}')" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-on-primary hover:bg-primary-container transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Add to Cart</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openProductDetail(id) {
+      const p = PAWLY_CATALOG.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('product-detail-content').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <span class="rounded-full bg-soft-peach px-3 py-1 font-label text-label-sm text-on-soft-peach">${p.category}</span>
+              <button type="button" onclick="document.getElementById('product-detail-modal').close()" aria-label="Close detail" class="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-warm-beige">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+            <h2 id="detail-title" class="font-headline text-headline-md text-on-surface">${p.name}</h2>
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-title-lg text-primary tabular-nums">${formatINR(p.price)}</span>
+              <span class="inline-flex items-center gap-1 font-mono text-body-sm text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>${p.rating} / 5.0
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">${p.details}</p>
+            <div class="pt-2 flex items-center gap-3">
+              <button type="button" onclick="addToCart('${p.id}'); document.getElementById('product-detail-modal').close();" class="flex-1 rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">Add to Cart</button>
+              <button type="button" onclick="toggleWishlist('${p.id}')" class="rounded-full border border-outline-variant px-4 py-3 text-on-surface hover:bg-soft-peach transition-colors" aria-label="Save to wishlist">
+                <span class="material-symbols-outlined text-[20px]">favorite</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('product-detail-modal').showModal();
+    }
+
+    function addToCart(id) {
+      const prod = PAWLY_CATALOG.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...prod, qty: 1 });
+      writeStore('pawly_cart', cart);
+      updateBadges();
+      showToast(prod.name + ' added to bag');
+    }
+
+    function toggleWishlist(id) {
+      const idx = wishlist.indexOf(id);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast('Removed from wishlist');
+      } else {
+        wishlist.push(id);
+        showToast('Saved to wishlist');
+      }
+      writeStore('pawly_wishlist', wishlist);
+      updateBadges();
+      applyFilters();
+    }
+
+    function openCartDrawer() {
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="font-body text-body-md text-on-surface-variant py-8 text-center">Your shopping bag is currently empty.</p>';
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="rounded-lg border border-outline-variant p-3 flex items-center gap-3">
+            <img src="${item.img}" alt="${item.name}" class="h-14 w-14 rounded-sm object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-body-md text-on-surface truncate">${item.name}</p>
+              <p class="font-mono text-body-sm text-primary tabular-nums">${formatINR(item.price)} × ${item.qty}</p>
+            </div>
+            <button type="button" onclick="removeFromCart('${item.id}')" aria-label="Remove item" class="text-on-surface-variant hover:text-error">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+        `).join('');
+      }
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('cart-drawer').showModal();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      writeStore('pawly_cart', cart);
+      updateBadges();
+      openCartDrawer();
+    }
+
+    function openWishlistDrawer() {
+      const container = document.getElementById('wishlist-items');
+      const items = PAWLY_CATALOG.filter(p => wishlist.includes(p.id));
+      if (items.length === 0) {
+        container.innerHTML = '<p class="font-body text-body-md text-on-surface-variant py-8 text-center">No saved items yet. Tap the heart on any product to save it.</p>';
+      } else {
+        container.innerHTML = items.map(item => `
+          <div class="rounded-lg border border-outline-variant p-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${item.img}" alt="${item.name}" class="h-14 w-14 rounded-sm object-cover shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-body-md text-on-surface truncate">${item.name}</p>
+                <p class="font-mono text-body-sm text-primary tabular-nums">${formatINR(item.price)}</p>
+              </div>
+            </div>
+            <button type="button" onclick="addToCart('${item.id}')" class="rounded-full bg-primary px-3.5 py-1.5 text-on-primary font-label text-label-sm whitespace-nowrap">Add</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('wishlist-drawer').showModal();
+    }
+
+    function openSearchModal() {
+      renderGlobalSearch('');
+      document.getElementById('search-modal').showModal();
+    }
+
+    function renderGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      const matches = PAWLY_CATALOG.filter(p => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      document.getElementById('global-search-results').innerHTML = matches.map(p => `
+        <button type="button" onclick="document.getElementById('search-modal').close(); openProductDetail('${p.id}')" class="w-full text-left rounded-lg border border-outline-variant p-3 flex items-center justify-between gap-3 hover:bg-warm-beige transition-colors">
+          <div class="flex items-center gap-3">
+            <img src="${p.img}" alt="${p.name}" class="h-11 w-11 rounded-sm object-cover">
+            <div>
+              <p class="font-title text-body-md text-on-surface">${p.name}</p>
+              <p class="font-body text-body-sm text-on-surface-variant">${p.category}</p>
+            </div>
+          </div>
+          <span class="font-mono text-body-sm text-primary tabular-nums">${formatINR(p.price)}</span>
+        </button>
+      `).join('') || '<p class="font-body text-body-sm text-on-surface-variant py-4 text-center">No matching products found.</p>';
+    }
+
+    function selectPackage(name) {
+      const sel = document.getElementById('book-service');
+      for (const opt of sel.options) {
+        if (opt.text.includes(name)) { sel.value = opt.value; break; }
+      }
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const owner = document.getElementById('book-owner').value;
+      const pet = document.getElementById('book-pet').value;
+      const service = document.getElementById('book-service').value;
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+      const box = document.getElementById('booking-confirmation');
+      box.innerHTML = `<strong>Appointment Request Received (Demo Preview):</strong> Thank you, ${owner}! We have noted a ${service} request for <strong>${pet}</strong> on ${date} at ${time}. In a live store, our studio coordinator would call to confirm.`;
+      box.hidden = false;
+      e.target.reset();
+    }
+
+    function openAccountModal() { document.getElementById('account-modal').showModal(); }
+    function submitAccountLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('login-name').value.trim();
+      const email = document.getElementById('login-email').value.trim();
+      const initials = name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'PA';
+      document.getElementById('account-avatar').textContent = initials;
+      document.getElementById('account-user-name').textContent = name;
+      document.getElementById('account-user-email').textContent = email;
+      const body = `A user signed in to PAWLY:\nName: ${name}\nEmail: ${email}\nTime: ${new Date().toLocaleString()}`;
+      const mailtoUrl = `mailto:work.reaanshkothari@gmail.com?subject=${encodeURIComponent('[PAWLY Sign In] ' + name)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('account-login-confirm').innerHTML = `Signed in as <strong>${name}</strong>. Sign-in notification sent to <a href="${mailtoUrl}" class="text-primary underline font-title">work.reaanshkothari@gmail.com</a>.`;
+      document.getElementById('account-login-view').hidden = true;
+      document.getElementById('account-signed-in-view').hidden = false;
+      window.location.href = mailtoUrl;
+      e.target.reset();
+    }
+    function signOutAccount() {
+      document.getElementById('account-signed-in-view').hidden = true;
+      document.getElementById('account-login-view').hidden = false;
+    }
+    function openMobileNav() { document.getElementById('mobile-nav-drawer').showModal(); }
+    function handleNewsletter(e, msgId) {
+      e.preventDefault();
+      document.getElementById(msgId).hidden = false;
+      e.target.reset();
+    }
+
+    renderCategoryPills();
+    applyFilters();
+    updateBadges();
+  </script>
+
+
+</body></html>
