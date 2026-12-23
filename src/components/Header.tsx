@@ -1,14 +1,16 @@
 import { Heart, Menu, PawPrint, Search, ShoppingBag, User } from 'lucide-react';
-import { PageRoute, UserAccount } from '../types';
+import { MouseEvent } from 'react';
+import { getPagePath } from '../seo';
+import { HomeSection, PageRoute, UserAccount } from '../types';
 
 interface HeaderProps {
   currentPage: PageRoute;
-  activeSection: 'home' | 'shop' | 'services';
+  activeSection: HomeSection;
   cartCount: number;
   wishlistCount: number;
   user: UserAccount | null;
   onNavigatePage: (page: PageRoute) => void;
-  onNavigateHomeSection: (section: 'top' | 'shop' | 'services') => void;
+  onNavigateHomeSection: (section: HomeSection) => void;
   onOpenSearch: () => void;
   onOpenWishlist: () => void;
   onOpenCart: () => void;
@@ -36,12 +38,26 @@ export function Header({
   const inactiveClass =
     'text-on-surface-variant hover:text-primary border-b-2 border-transparent';
 
+  const handleLink = (e: MouseEvent<HTMLAnchorElement>, fn: () => void) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    fn();
+  };
+
+  const isServicesActive =
+    currentPage === 'home' &&
+    (activeSection === 'services' ||
+      activeSection === 'packages' ||
+      activeSection === 'booking');
+
   return (
     <header className="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
       <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => onNavigateHomeSection('top')}
+        <a
+          href="/"
+          onClick={(e) => handleLink(e, () => onNavigateHomeSection('home'))}
           className="flex items-center gap-2.5 shrink-0 text-left cursor-pointer"
         >
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary">
@@ -55,12 +71,12 @@ export function Header({
               Pet Lifestyle
             </span>
           </span>
-        </button>
+        </a>
 
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
-          <button
-            type="button"
-            onClick={() => onNavigateHomeSection('top')}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+          <a
+            href="/"
+            onClick={(e) => handleLink(e, () => onNavigateHomeSection('home'))}
             aria-current={
               currentPage === 'home' && activeSection === 'home'
                 ? 'page'
@@ -73,10 +89,10 @@ export function Header({
             }`}
           >
             Home
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateHomeSection('shop')}
+          </a>
+          <a
+            href="/pet-shop"
+            onClick={(e) => handleLink(e, () => onNavigateHomeSection('shop'))}
             aria-current={
               currentPage === 'home' && activeSection === 'shop'
                 ? 'page'
@@ -88,81 +104,77 @@ export function Header({
                 : inactiveClass
             }`}
           >
-            Shop
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateHomeSection('services')}
-            aria-current={
-              currentPage === 'home' && activeSection === 'services'
-                ? 'page'
-                : undefined
+            Pet Shop
+          </a>
+          <a
+            href="/pet-grooming-services"
+            onClick={(e) =>
+              handleLink(e, () => onNavigateHomeSection('services'))
             }
+            aria-current={isServicesActive ? 'page' : undefined}
             className={`${linkBase} ${
-              currentPage === 'home' && activeSection === 'services'
-                ? activeClass
-                : inactiveClass
+              isServicesActive ? activeClass : inactiveClass
             }`}
           >
-            Services
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigatePage('adoption')}
+            Grooming
+          </a>
+          <a
+            href={getPagePath('adoption')}
+            onClick={(e) => handleLink(e, () => onNavigatePage('adoption'))}
             aria-current={currentPage === 'adoption' ? 'page' : undefined}
             className={`${linkBase} ${
               currentPage === 'adoption' ? activeClass : inactiveClass
             }`}
           >
             Adoption
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigatePage('community')}
+          </a>
+          <a
+            href={getPagePath('community')}
+            onClick={(e) => handleLink(e, () => onNavigatePage('community'))}
             aria-current={currentPage === 'community' ? 'page' : undefined}
             className={`${linkBase} ${
               currentPage === 'community' ? activeClass : inactiveClass
             }`}
           >
             Community
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigatePage('blog')}
+          </a>
+          <a
+            href={getPagePath('blog')}
+            onClick={(e) => handleLink(e, () => onNavigatePage('blog'))}
             aria-current={currentPage === 'blog' ? 'page' : undefined}
             className={`${linkBase} ${
               currentPage === 'blog' ? activeClass : inactiveClass
             }`}
           >
-            Blog
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigatePage('about')}
+            Pet Blog
+          </a>
+          <a
+            href={getPagePath('about')}
+            onClick={(e) => handleLink(e, () => onNavigatePage('about'))}
             aria-current={currentPage === 'about' ? 'page' : undefined}
             className={`${linkBase} ${
               currentPage === 'about' ? activeClass : inactiveClass
             }`}
           >
             About Us
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigatePage('contact')}
+          </a>
+          <a
+            href={getPagePath('contact')}
+            onClick={(e) => handleLink(e, () => onNavigatePage('contact'))}
             aria-current={currentPage === 'contact' ? 'page' : undefined}
             className={`${linkBase} ${
               currentPage === 'contact' ? activeClass : inactiveClass
             }`}
           >
             Contact
-          </button>
+          </a>
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenSearch}
-            aria-label="Search products"
+            aria-label="Search pet products"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-warm-beige transition-colors duration-180 cursor-pointer"
           >
             <Search className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -170,7 +182,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenWishlist}
-            aria-label="Open wishlist"
+            aria-label="Open saved wishlist"
             className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-soft-peach transition-colors duration-180 cursor-pointer"
           >
             <Heart className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -183,7 +195,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenCart}
-            aria-label="Open shopping cart"
+            aria-label="Open shopping bag"
             className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-warm-beige transition-colors duration-180 cursor-pointer"
           >
             <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -194,7 +206,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenAccount}
-            aria-label={user ? `Account (${user.name})` : 'Account'}
+            aria-label={user ? `Account (${user.name})` : 'Sign in to account'}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors duration-180 cursor-pointer ${
               user
                 ? 'border-primary bg-primary text-on-primary font-title text-label-md'
@@ -210,7 +222,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenMobileNav}
-            aria-label="Open menu"
+            aria-label="Open navigation menu"
             className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-warm-beige transition-colors duration-180 cursor-pointer"
           >
             <Menu className="w-[18px] h-[18px]" aria-hidden="true" />

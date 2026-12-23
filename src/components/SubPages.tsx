@@ -13,9 +13,10 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, MouseEvent, useEffect, useState } from 'react';
 import {
   ADOPTABLE_PETS,
+  ADOPTION_QA_ITEMS,
   BLOG_ARTICLES,
   CONTACT_FAQS,
   PAWLY_IMAGES,
@@ -25,25 +26,36 @@ import {
   AdoptionInquiry,
   BlogArticle,
   CommunityPost,
+  HomeSection,
   PageRoute,
 } from '../types';
 import { SafeImage } from './SafeImage';
 
+const handleAnchor = (e: MouseEvent<HTMLAnchorElement>, fn: () => void) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+    return;
+  }
+  e.preventDefault();
+  fn();
+};
+
 /* =====================================================================
- * ADOPTION PAGE
+ * ADOPTION PAGE (/pet-adoption and /pet-adoption/:petId)
  * ===================================================================== */
 interface AdoptionPageProps {
   initialPetId?: string | null;
   inquiries: AdoptionInquiry[];
+  onSelectPetUrl: (petId: string | null) => void;
   onSubmitInquiry: (
     inquiry: Omit<AdoptionInquiry, 'id' | 'createdAt'>
   ) => AdoptionInquiry;
-  onNavigateHomeSection: (section: 'top' | 'shop' | 'services') => void;
+  onNavigateHomeSection: (section: HomeSection) => void;
 }
 
 export function AdoptionPage({
   initialPetId,
   inquiries,
+  onSelectPetUrl,
   onSubmitInquiry,
   onNavigateHomeSection,
 }: AdoptionPageProps) {
@@ -67,13 +79,26 @@ export function AdoptionPage({
   useEffect(() => {
     if (initialPetId) {
       const pet = ADOPTABLE_PETS.find((p) => p.id === initialPetId);
-      if (pet) setSelectedPet(pet);
+      setSelectedPet(pet ?? null);
+    } else {
+      setSelectedPet(null);
     }
   }, [initialPetId]);
 
   const pets = ADOPTABLE_PETS.filter(
     (p) => speciesFilter === 'All' || p.species === speciesFilter
   );
+
+  const openPet = (pet: AdoptablePet) => {
+    setSelectedPet(pet);
+    setSubmittedInquiry(null);
+    onSelectPetUrl(pet.id);
+  };
+
+  const closePet = () => {
+    setSelectedPet(null);
+    onSelectPetUrl(null);
+  };
 
   const handleInquiry = (e: FormEvent) => {
     e.preventDefault();
@@ -99,14 +124,14 @@ export function AdoptionPage({
     <main className="flex-1 bg-surface">
       <section className="bg-warm-beige py-section-sm lg:py-section border-b border-outline-variant">
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-6">
-          <button
-            type="button"
-            onClick={() => onNavigateHomeSection('top')}
+          <a
+            href="/"
+            onClick={(e) => handleAnchor(e, () => onNavigateHomeSection('home'))}
             className="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary self-start cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Home</span>
-          </button>
+            <span>Back to PAWLY home</span>
+          </a>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl flex flex-col gap-3">
               <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
@@ -148,7 +173,10 @@ export function AdoptionPage({
               >
                 <div>
                   <div className="aspect-[4/3] bg-surface-container-low">
-                    <SafeImage src={pet.img} alt={pet.name} />
+                    <SafeImage
+                      src={pet.img}
+                      alt={`${pet.name}, ${pet.age} ${pet.breed} available for adoption`}
+                    />
                   </div>
                   <div className="p-5 flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-2">
@@ -169,17 +197,31 @@ export function AdoptionPage({
                   </div>
                 </div>
                 <div className="px-5 pb-5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedPet(pet);
-                      setSubmittedInquiry(null);
-                    }}
-                    className="w-full rounded-full bg-primary px-5 py-2.5 text-on-primary font-label text-label-md hover:bg-primary-container transition-colors cursor-pointer"
+                  <a
+                    href={`/pet-adoption/${pet.id}`}
+                    onClick={(e) => handleAnchor(e, () => openPet(pet))}
+                    className="block w-full text-center rounded-full bg-primary px-5 py-2.5 text-on-primary font-label text-label-md hover:bg-primary-container transition-colors cursor-pointer"
                   >
-                    Meet {pet.name}
-                  </button>
+                    Meet {pet.name} ({pet.species})
+                  </a>
                 </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Adoption Q&A Subheadings */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {ADOPTION_QA_ITEMS.map((item) => (
+              <article
+                key={item.question}
+                className="rounded-[24px] bg-warm-beige border border-outline-variant p-6 flex flex-col gap-2"
+              >
+                <h2 className="font-headline text-headline-sm text-on-surface">
+                  {item.question}
+                </h2>
+                <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
+                  {item.answer}
+                </p>
               </article>
             ))}
           </div>
@@ -213,7 +255,7 @@ export function AdoptionPage({
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
           <div
             className="absolute inset-0 bg-on-surface/40"
-            onClick={() => setSelectedPet(null)}
+            onClick={closePet}
             aria-hidden="true"
           />
           <div
@@ -232,7 +274,7 @@ export function AdoptionPage({
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedPet(null)}
+                onClick={closePet}
                 aria-label="Close pet profile"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-warm-beige cursor-pointer"
               >
@@ -287,7 +329,7 @@ export function AdoptionPage({
                     </p>
                     <button
                       type="button"
-                      onClick={() => setSelectedPet(null)}
+                      onClick={closePet}
                       className="self-start rounded-full bg-primary px-5 py-2.5 text-on-primary font-label text-label-md cursor-pointer"
                     >
                       Done
@@ -368,7 +410,7 @@ export function AdoptionPage({
 }
 
 /* =====================================================================
- * COMMUNITY PAGE
+ * COMMUNITY PAGE (/pet-community)
  * ===================================================================== */
 interface CommunityPageProps {
   posts: CommunityPost[];
@@ -378,7 +420,7 @@ interface CommunityPageProps {
   ) => void;
   onToggleLike: (postId: string) => void;
   onAddComment: (postId: string, author: string, text: string) => void;
-  onNavigateHomeSection: (section: 'top' | 'shop' | 'services') => void;
+  onNavigateHomeSection: (section: HomeSection) => void;
 }
 
 export function CommunityPage({
@@ -425,14 +467,14 @@ export function CommunityPage({
     <main className="flex-1 bg-surface">
       <section className="bg-warm-beige py-section-sm lg:py-section border-b border-outline-variant">
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-6">
-          <button
-            type="button"
-            onClick={() => onNavigateHomeSection('top')}
+          <a
+            href="/"
+            onClick={(e) => handleAnchor(e, () => onNavigateHomeSection('home'))}
             className="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary self-start cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Home</span>
-          </button>
+            <span>Back to PAWLY home</span>
+          </a>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl flex flex-col gap-3">
               <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
@@ -674,37 +716,64 @@ export function CommunityPage({
 }
 
 /* =====================================================================
- * BLOG / JOURNAL PAGE
+ * BLOG / JOURNAL PAGE (/pet-care-blog and /pet-care-blog/:slug)
  * ===================================================================== */
 export function BlogPage({
+  initialArticleSlug,
+  onSelectArticleUrl,
   onNavigateHomeSection,
 }: {
-  onNavigateHomeSection: (section: 'top' | 'shop' | 'services') => void;
+  initialArticleSlug?: string | null;
+  onSelectArticleUrl: (slug: string | null) => void;
+  onNavigateHomeSection: (section: HomeSection) => void;
 }) {
   const [catFilter, setCatFilter] = useState<'All' | BlogArticle['category']>(
     'All'
   );
-  const [activeArticle, setActiveArticle] = useState<BlogArticle | null>(null);
+  const [activeArticle, setActiveArticle] = useState<BlogArticle | null>(() =>
+    initialArticleSlug
+      ? BLOG_ARTICLES.find((a) => a.slug === initialArticleSlug) ?? null
+      : null
+  );
+
+  useEffect(() => {
+    if (initialArticleSlug) {
+      const found = BLOG_ARTICLES.find((a) => a.slug === initialArticleSlug);
+      setActiveArticle(found ?? null);
+    } else {
+      setActiveArticle(null);
+    }
+  }, [initialArticleSlug]);
 
   const articles = BLOG_ARTICLES.filter(
     (a) => catFilter === 'All' || a.category === catFilter
   );
 
+  const openArticle = (article: BlogArticle) => {
+    setActiveArticle(article);
+    onSelectArticleUrl(article.slug);
+  };
+
+  const closeArticle = () => {
+    setActiveArticle(null);
+    onSelectArticleUrl(null);
+  };
+
   return (
     <main className="flex-1 bg-surface">
       <section className="bg-warm-beige py-section-sm lg:py-section border-b border-outline-variant">
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-6">
-          <button
-            type="button"
-            onClick={() => onNavigateHomeSection('top')}
+          <a
+            href="/"
+            onClick={(e) => handleAnchor(e, () => onNavigateHomeSection('home'))}
             className="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary self-start cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Home</span>
-          </button>
+            <span>Back to PAWLY home</span>
+          </a>
           <div className="max-w-2xl flex flex-col gap-3">
             <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-              The PAWLY Blog
+              The PAWLY Pet Care Blog
             </h1>
             <p className="font-body text-body-lg text-on-surface-variant">
               Honest, vet-informed guides on nutrition, calm grooming, apartment
@@ -755,18 +824,18 @@ export function BlogPage({
                   </p>
                 </div>
               </div>
-              <div className="px-6 pb-6 pt-2 flex items-center justify-between">
+              <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-4">
                 <span className="font-body text-body-sm text-on-surface-variant">
                   By {article.author}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setActiveArticle(article)}
-                  className="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline cursor-pointer"
+                <a
+                  href={`/pet-care-blog/${article.slug}`}
+                  onClick={(e) => handleAnchor(e, () => openArticle(article))}
+                  className="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline cursor-pointer whitespace-nowrap"
                 >
-                  <span>Read Article</span>
+                  <span>Read {article.category.toLowerCase()} guide</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </article>
           ))}
@@ -777,7 +846,7 @@ export function BlogPage({
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
           <div
             className="absolute inset-0 bg-on-surface/40"
-            onClick={() => setActiveArticle(null)}
+            onClick={closeArticle}
             aria-hidden="true"
           />
           <article
@@ -792,7 +861,7 @@ export function BlogPage({
               </p>
               <button
                 type="button"
-                onClick={() => setActiveArticle(null)}
+                onClick={closeArticle}
                 aria-label="Close article"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-warm-beige cursor-pointer"
               >
@@ -821,28 +890,30 @@ export function BlogPage({
 }
 
 /* =====================================================================
- * ABOUT PAGE
+ * ABOUT PAGE (/about-pawly)
  * ===================================================================== */
 export function AboutPage({
   onNavigatePage,
   onNavigateHomeSection,
 }: {
   onNavigatePage: (page: PageRoute) => void;
-  onNavigateHomeSection: (section: 'top' | 'shop' | 'services') => void;
+  onNavigateHomeSection: (section: HomeSection) => void;
 }) {
   return (
     <main className="flex-1 bg-surface">
       <section className="bg-warm-beige py-section-sm lg:py-section border-b border-outline-variant">
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col items-start gap-5">
-            <button
-              type="button"
-              onClick={() => onNavigateHomeSection('top')}
+            <a
+              href="/"
+              onClick={(e) =>
+                handleAnchor(e, () => onNavigateHomeSection('home'))
+              }
               className="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back to Home</span>
-            </button>
+              <span>Back to PAWLY home</span>
+            </a>
             <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
               Thoughtful Care for Modern Pet Homes.
             </h1>
@@ -852,26 +923,30 @@ export function AboutPage({
               compassionate studio care.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => onNavigateHomeSection('shop')}
+              <a
+                href="/pet-shop"
+                onClick={(e) =>
+                  handleAnchor(e, () => onNavigateHomeSection('shop'))
+                }
                 className="rounded-full bg-primary px-6 py-3 text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors cursor-pointer"
               >
-                Explore Essentials
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigatePage('adoption')}
+                Explore Pet Essentials
+              </a>
+              <a
+                href="/pet-adoption"
+                onClick={(e) =>
+                  handleAnchor(e, () => onNavigatePage('adoption'))
+                }
                 className="rounded-full border border-outline-variant bg-surface-container-lowest px-6 py-3 text-on-surface font-label text-label-lg hover:bg-soft-peach transition-colors cursor-pointer"
               >
-                Meet Adoptable Pets
-              </button>
+                Meet Adoptable Rescue Pets
+              </a>
             </div>
           </div>
           <div className="lg:col-span-6 rounded-[24px] overflow-hidden border border-outline-variant aspect-[16/10] bg-surface-container-low">
             <SafeImage
               src={PAWLY_IMAGES.aboutLifestyle}
-              alt="PAWLY pet parents relaxing with their companions"
+              alt="Beagle mix dog and ginger cat resting together on a warm woven blanket"
             />
           </div>
         </div>
@@ -881,15 +956,15 @@ export function AboutPage({
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
-              title: 'Clean Ingredients',
+              title: 'Why do we focus on clean ingredients?',
               desc: 'We read every label so you never have to decode hidden fillers, harsh sulfates, or synthetic fragrances.',
             },
             {
-              title: 'Fear-Free Grooming',
+              title: 'How is our grooming studio fear-free?',
               desc: 'One-on-one studio suites with low-noise dryers, warm hydro-baths, and patient, gentle handlers.',
             },
             {
-              title: 'Shelter First',
+              title: 'Why is rescue adoption central to PAWLY?',
               desc: 'We spotlight rescued dogs and cats from vetted partner collectives and share practical adoption guides.',
             },
           ].map((pillar) => (
@@ -915,13 +990,13 @@ export function AboutPage({
 }
 
 /* =====================================================================
- * CONTACT PAGE
+ * CONTACT PAGE (/contact-us)
  * ===================================================================== */
 export function ContactPage({
   onNavigateHomeSection,
   onSendMessage,
 }: {
-  onNavigateHomeSection: (section: 'top' | 'shop' | 'services') => void;
+  onNavigateHomeSection: (section: HomeSection) => void;
   onSendMessage: (name: string) => void;
 }) {
   const [name, setName] = useState('');
@@ -945,20 +1020,20 @@ export function ContactPage({
     <main className="flex-1 bg-surface">
       <section className="bg-warm-beige py-section-sm lg:py-section border-b border-outline-variant">
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-4">
-          <button
-            type="button"
-            onClick={() => onNavigateHomeSection('top')}
+          <a
+            href="/"
+            onClick={(e) => handleAnchor(e, () => onNavigateHomeSection('home'))}
             className="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant hover:text-primary self-start cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Home</span>
-          </button>
+            <span>Back to PAWLY home</span>
+          </a>
           <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface">
-            Contact PAWLY
+            Contact PAWLY Support
           </h1>
           <p className="font-body text-body-lg text-on-surface-variant max-w-2xl">
             Questions about product sizing, grooming appointments, or shelter
-            adoption? We are always glad to help.
+            adoption? Our pet care team is always glad to help.
           </p>
         </div>
       </section>
@@ -968,21 +1043,23 @@ export function ContactPage({
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="rounded-[24px] bg-surface-container-lowest border border-outline-variant p-7 flex flex-col gap-4">
               <h2 className="font-headline text-headline-sm text-on-surface">
-                Reach Us Directly
+                Reach Our Studio Directly
               </h2>
               <a
                 href="mailto:work.reaanshkothari@gmail.com"
                 className="inline-flex items-center gap-3 text-body-md text-on-surface hover:text-primary"
               >
                 <Mail className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                <span>work.reaanshkothari@gmail.com</span>
+                <span>Email support: work.reaanshkothari@gmail.com</span>
               </a>
               <a
                 href="tel:9820630814"
                 className="inline-flex items-center gap-3 text-body-md text-on-surface hover:text-primary"
               >
                 <Phone className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-                <span className="font-mono tabular-nums">9820630814</span>
+                <span className="font-mono tabular-nums">
+                  Call studio: 9820630814
+                </span>
               </a>
               <p className="text-body-sm text-on-surface-variant pt-2 border-t border-outline-variant">
                 Studio &amp; support hours: Tuesday – Sunday, 9:30 AM – 7:00 PM
@@ -1001,20 +1078,22 @@ export function ContactPage({
                     key={faq.question}
                     className="rounded-[16px] bg-surface-container-lowest border border-outline-variant overflow-hidden"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left font-title text-title-md text-on-surface hover:bg-warm-beige/50 transition-colors cursor-pointer"
-                    >
-                      <span>{faq.question}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 shrink-0 text-on-surface-variant transition-transform duration-180 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
+                    <h3 className="m-0">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left font-title text-title-md text-on-surface hover:bg-warm-beige/50 transition-colors cursor-pointer"
+                      >
+                        <span>{faq.question}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 shrink-0 text-on-surface-variant transition-transform duration-180 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </h3>
                     {isOpen && (
                       <p className="px-5 pb-4 font-body text-body-sm text-on-surface-variant leading-relaxed">
                         {faq.answer}
@@ -1092,7 +1171,7 @@ export function ContactPage({
                   type="submit"
                   className="self-start rounded-full bg-primary px-7 py-3 text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors cursor-pointer"
                 >
-                  Send Message
+                  Send Support Message
                 </button>
               </form>
               {sent && (

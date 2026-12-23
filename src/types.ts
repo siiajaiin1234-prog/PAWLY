@@ -6,6 +6,13 @@ export type PageRoute =
   | 'about'
   | 'contact';
 
+export type HomeSection =
+  | 'home'
+  | 'shop'
+  | 'services'
+  | 'packages'
+  | 'booking';
+
 export type ProductCategory =
   | 'All'
   | 'Pet Food'
@@ -34,6 +41,7 @@ export interface CartItem extends Product {
 
 export interface CategoryItem {
   category: Exclude<ProductCategory, 'All'>;
+  slug: string;
   label: string;
   subtitle: string;
   img: string;
@@ -145,6 +153,7 @@ export interface CommunityPost {
 
 export interface BlogArticle {
   id: string;
+  slug: string;
   title: string;
   category: 'Nutrition' | 'Home Prep' | 'Grooming' | 'Adoption';
   readTime: string;

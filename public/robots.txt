@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ais-pre-bz3yjdvzq5exw7sfb33ypi-469192011795.asia-northeast1.run.app/sitemap.xml

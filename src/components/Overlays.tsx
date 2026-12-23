@@ -977,7 +977,7 @@ interface MobileNavDrawerProps {
   currentPage: PageRoute;
   onClose: () => void;
   onNavigatePage: (page: PageRoute) => void;
-  onNavigateHomeSection: (section: 'top' | 'shop' | 'services') => void;
+  onNavigateHomeSection: (section: 'home' | 'shop' | 'services') => void;
 }
 
 export function MobileNavDrawer({
@@ -990,9 +990,21 @@ export function MobileNavDrawer({
   if (!open) return null;
 
   const itemClass = (active: boolean) =>
-    `text-left font-title text-title-md py-2 cursor-pointer ${
+    `block text-left font-title text-title-md py-2 cursor-pointer ${
       active ? 'text-primary' : 'text-on-surface hover:text-primary'
     }`;
+
+  const go = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    fn: () => void
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    fn();
+    onClose();
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
@@ -1023,87 +1035,63 @@ export function MobileNavDrawer({
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </header>
-        <nav className="py-4 flex flex-col gap-1">
-          <button
-            type="button"
-            onClick={() => {
-              onNavigateHomeSection('top');
-              onClose();
-            }}
+        <nav aria-label="Mobile navigation" className="py-4 flex flex-col gap-1">
+          <a
+            href="/"
+            onClick={(e) => go(e, () => onNavigateHomeSection('home'))}
             className={itemClass(currentPage === 'home')}
           >
-            Home
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigateHomeSection('shop');
-              onClose();
-            }}
+            PAWLY Home
+          </a>
+          <a
+            href="/pet-shop"
+            onClick={(e) => go(e, () => onNavigateHomeSection('shop'))}
             className={itemClass(false)}
           >
-            Shop
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigateHomeSection('services');
-              onClose();
-            }}
+            Pet Shop
+          </a>
+          <a
+            href="/pet-grooming-services"
+            onClick={(e) => go(e, () => onNavigateHomeSection('services'))}
             className={itemClass(false)}
           >
-            Services
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigatePage('adoption');
-              onClose();
-            }}
+            Grooming Studio
+          </a>
+          <a
+            href="/pet-adoption"
+            onClick={(e) => go(e, () => onNavigatePage('adoption'))}
             className={itemClass(currentPage === 'adoption')}
           >
-            Adoption
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigatePage('community');
-              onClose();
-            }}
+            Pet Adoption
+          </a>
+          <a
+            href="/pet-community"
+            onClick={(e) => go(e, () => onNavigatePage('community'))}
             className={itemClass(currentPage === 'community')}
           >
-            Community
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigatePage('blog');
-              onClose();
-            }}
+            Pet Community
+          </a>
+          <a
+            href="/pet-care-blog"
+            onClick={(e) => go(e, () => onNavigatePage('blog'))}
             className={itemClass(currentPage === 'blog')}
           >
-            Blog
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigatePage('about');
-              onClose();
-            }}
+            Pet Care Blog
+          </a>
+          <a
+            href="/about-pawly"
+            onClick={(e) => go(e, () => onNavigatePage('about'))}
             className={itemClass(currentPage === 'about')}
           >
             About Us
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigatePage('contact');
-              onClose();
-            }}
+          </a>
+          <a
+            href="/contact-us"
+            onClick={(e) => go(e, () => onNavigatePage('contact'))}
             className={itemClass(currentPage === 'contact')}
           >
-            Contact
-          </button>
+            Contact Support
+          </a>
         </nav>
       </aside>
     </div>

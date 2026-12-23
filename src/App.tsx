@@ -18,17 +18,20 @@ import {
   CommunityPage,
   ContactPage,
 } from './components/SubPages';
-import {
-  CATEGORIES,
-  INITIAL_COMMUNITY_POSTS,
-  PAWLY_CATALOG,
-} from './data/pawlyData';
+import { INITIAL_COMMUNITY_POSTS, PAWLY_CATALOG } from './data/pawlyData';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import {
+  applySeoMeta,
+  getPagePath,
+  getSeoMeta,
+  parseRouteFromPath,
+} from './seo';
 import {
   AdoptionInquiry,
   BookingRecord,
   CartItem,
   CommunityPost,
+  HomeSection,
   OrderRecord,
   PageRoute,
   Product,
@@ -36,24 +39,37 @@ import {
   UserAccount,
 } from './types';
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>('home');
-  const [activeSection, setActiveSection] = useState<
-    'home' | 'shop' | 'services'
-  >('home');
-  const [focusedPetId, setFocusedPetId] = useState<string | null>(null);
+function pushUrl(path: string) {
+  if (typeof window !== 'undefined' && window.location.pathname !== path) {
+    window.history.pushState({}, '', path);
+  }
+}
 
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>(() => {
-    try {
-      const cat = new URLSearchParams(window.location.search).get('category');
-      if (cat && (CATEGORIES as string[]).includes(cat)) {
-        return cat as ProductCategory;
-      }
-    } catch {
-      // ignore URL parsing issues
-    }
-    return 'All';
-  });
+export default function App() {
+  const initialRoute =
+    typeof window !== 'undefined'
+      ? parseRouteFromPath(window.location.pathname)
+      : {
+          page: 'home' as PageRoute,
+          section: 'home' as HomeSection,
+          category: 'All' as ProductCategory,
+          petId: null,
+          articleSlug: null,
+        };
+
+  const [currentPage, setCurrentPage] = useState<PageRoute>(initialRoute.page);
+  const [activeSection, setActiveSection] = useState<HomeSection>(
+    initialRoute.section
+  );
+  const [activeCategory, setActiveCategory] = useState<ProductCategory>(
+    initialRoute.category
+  );
+  const [focusedPetId, setFocusedPetId] = useState<string | null>(
+    initialRoute.petId
+  );
+  const [focusedArticleSlug, setFocusedArticleSlug] = useState<string | null>(
+    initialRoute.articleSlug
+  );
 
   const [cart, setCart] = useLocalStorage<CartItem[]>('pawly_cart', []);
   const [wishlist, setWishlist] = useLocalStorage<string[]>(
@@ -97,6 +113,61 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 2600);
   }, []);
 
+  // Sync dynamic SEO title, meta description, OpenGraph, Twitter & canonical URL
+  useEffect(() => {
+    applySeoMeta(
+      getSeoMeta({
+        page: currentPage,
+        section: activeSection,
+        category: activeCategory,
+        petId: focusedPetId,
+        articleSlug: focusedArticleSlug,
+      })
+    );
+  }, [
+    currentPage,
+    activeSection,
+    activeCategory,
+    focusedPetId,
+    focusedArticleSlug,
+  ]);
+
+  // Handle browser Back / Forward navigation
+  useEffect(() => {
+    const onPopState = () => {
+      const next = parseRouteFromPath(window.location.pathname);
+      setCurrentPage(next.page);
+      setActiveSection(next.section);
+      setActiveCategory(next.category);
+      setFocusedPetId(next.petId);
+      setFocusedArticleSlug(next.articleSlug);
+
+      if (next.page === 'home' && next.section !== 'home') {
+        const targetId = next.section === 'shop' ? 'shop' : 'services';
+        window.setTimeout(() => {
+          document
+            .getElementById(targetId)
+            ?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // On initial direct load to /pet-shop or /pet-grooming-services, scroll smoothly into view
+  useEffect(() => {
+    if (initialRoute.page === 'home' && initialRoute.section !== 'home') {
+      const id = initialRoute.section === 'shop' ? 'shop' : 'services';
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'auto' });
+      }, 80);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -112,42 +183,42 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  useEffect(() => {
-    if (currentPage !== 'home') return;
-    const handleScroll = () => {
-      const shopEl = document.getElementById('shop');
-      const servicesEl = document.getElementById('services');
-      const scrollY = window.scrollY + 140;
-      if (servicesEl && scrollY >= servicesEl.offsetTop) {
-        setActiveSection('services');
-      } else if (shopEl && scrollY >= shopEl.offsetTop) {
-        setActiveSection('shop');
-      } else {
-        setActiveSection('home');
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [currentPage]);
-
   const navigatePage = useCallback((page: PageRoute, petId?: string) => {
+    const nextPetId = petId ?? null;
     setCurrentPage(page);
-    setFocusedPetId(petId ?? null);
+    setFocusedPetId(nextPetId);
+    setFocusedArticleSlug(null);
+    pushUrl(getPagePath(page, { petId: nextPetId }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const navigateHomeSection = useCallback(
-    (section: 'top' | 'shop' | 'services' | 'packages' | 'booking') => {
+    (section: HomeSection, category?: ProductCategory) => {
+      const nextCat = category ?? activeCategory;
+      if (category) setActiveCategory(category);
+      setActiveSection(section);
+      setFocusedPetId(null);
+      setFocusedArticleSlug(null);
+      pushUrl(
+        getPagePath('home', {
+          section,
+          category: section === 'shop' ? (category ?? nextCat) : 'All',
+        })
+      );
+
       const performScroll = () => {
-        if (section === 'top') {
+        if (section === 'home') {
           window.scrollTo({ top: 0, behavior: 'smooth' });
-          setActiveSection('home');
         } else {
+          const targetId =
+            section === 'packages'
+              ? 'packages'
+              : section === 'booking'
+              ? 'booking'
+              : section;
           document
-            .getElementById(section)
+            .getElementById(targetId)
             ?.scrollIntoView({ behavior: 'smooth' });
-          if (section === 'shop') setActiveSection('shop');
-          else setActiveSection('services');
         }
       };
 
@@ -158,8 +229,29 @@ export default function App() {
         performScroll();
       }
     },
+    [activeCategory, currentPage]
+  );
+
+  const handleSelectCategory = useCallback(
+    (cat: ProductCategory, updateUrl = false) => {
+      setActiveCategory(cat);
+      if (updateUrl && currentPage === 'home') {
+        setActiveSection('shop');
+        pushUrl(getPagePath('home', { section: 'shop', category: cat }));
+      }
+    },
     [currentPage]
   );
+
+  const handleSelectPetUrl = useCallback((petId: string | null) => {
+    setFocusedPetId(petId);
+    pushUrl(getPagePath('adoption', { petId }));
+  }, []);
+
+  const handleSelectArticleUrl = useCallback((slug: string | null) => {
+    setFocusedArticleSlug(slug);
+    pushUrl(getPagePath('blog', { articleSlug: slug }));
+  }, []);
 
   const handleAddToCart = useCallback(
     (id: string, qty = 1) => {
@@ -366,7 +458,8 @@ export default function App() {
         <HomePage
           activeCategory={activeCategory}
           wishlistIds={wishlist}
-          onSelectCategory={setActiveCategory}
+          onSelectCategory={handleSelectCategory}
+          onNavigateHomeSection={navigateHomeSection}
           onAddToCart={handleAddToCart}
           onToggleWishlist={handleToggleWishlist}
           onOpenProduct={setDetailProduct}
@@ -380,6 +473,7 @@ export default function App() {
         <AdoptionPage
           initialPetId={focusedPetId}
           inquiries={inquiries}
+          onSelectPetUrl={handleSelectPetUrl}
           onSubmitInquiry={handleSubmitAdoptionInquiry}
           onNavigateHomeSection={navigateHomeSection}
         />
@@ -397,7 +491,11 @@ export default function App() {
       )}
 
       {currentPage === 'blog' && (
-        <BlogPage onNavigateHomeSection={navigateHomeSection} />
+        <BlogPage
+          initialArticleSlug={focusedArticleSlug}
+          onSelectArticleUrl={handleSelectArticleUrl}
+          onNavigateHomeSection={navigateHomeSection}
+        />
       )}
 
       {currentPage === 'about' && (
@@ -417,7 +515,6 @@ export default function App() {
       <Footer
         onNavigatePage={navigatePage}
         onNavigateHomeSection={navigateHomeSection}
-        onSelectCategory={setActiveCategory}
         onSubscribeNewsletter={handleSubscribeNewsletter}
       />
 

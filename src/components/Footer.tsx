@@ -1,24 +1,43 @@
 import { Mail, PawPrint, Phone } from 'lucide-react';
-import { FormEvent, useState } from 'react';
-import { PageRoute, ProductCategory } from '../types';
+import { FormEvent, MouseEvent, useState } from 'react';
+import { CATEGORY_SLUG_MAP, getPagePath } from '../seo';
+import { HomeSection, PageRoute, ProductCategory } from '../types';
 
 interface FooterProps {
   onNavigatePage: (page: PageRoute) => void;
   onNavigateHomeSection: (
-    section: 'top' | 'shop' | 'services' | 'packages' | 'booking'
+    section: HomeSection,
+    category?: ProductCategory
   ) => void;
-  onSelectCategory: (cat: ProductCategory) => void;
   onSubscribeNewsletter: (email: string) => void;
 }
+
+const FOOTER_SHOP_LINKS: {
+  category: Exclude<ProductCategory, 'All'>;
+  anchorText: string;
+}[] = [
+  { category: 'Pet Food', anchorText: 'Natural pet food' },
+  { category: 'Toys', anchorText: 'Interactive pet toys' },
+  { category: 'Accessories', anchorText: 'Collars & harnesses' },
+  { category: 'Beds & Furniture', anchorText: 'Orthopedic pet beds' },
+  { category: 'Pet Clothing', anchorText: 'Dog sweaters & bandanas' },
+];
 
 export function Footer({
   onNavigatePage,
   onNavigateHomeSection,
-  onSelectCategory,
   onSubscribeNewsletter,
 }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+
+  const handleLink = (e: MouseEvent<HTMLAnchorElement>, fn: () => void) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    fn();
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -33,9 +52,9 @@ export function Footer({
       <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4 flex flex-col gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigateHomeSection('top')}
+            <a
+              href="/"
+              onClick={(e) => handleLink(e, () => onNavigateHomeSection('home'))}
               className="flex items-center gap-2.5 self-start cursor-pointer"
             >
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary text-on-primary">
@@ -44,10 +63,10 @@ export function Footer({
               <span className="font-headline text-headline-sm text-on-surface">
                 PAWLY
               </span>
-            </button>
+            </a>
             <p className="font-body text-body-md text-on-surface-variant max-w-xs">
-              Because They Deserve the Best. Premium pet essentials, gentle
-              grooming, responsible adoption, and a caring community.
+              Because They Deserve the Best. Natural pet essentials, gentle
+              studio grooming, rescue adoption, and a caring pet community.
             </p>
             <div className="flex flex-col gap-1.5 pt-1 text-body-sm text-on-surface-variant">
               <a
@@ -55,14 +74,16 @@ export function Footer({
                 className="inline-flex items-center gap-2 hover:text-primary transition-colors"
               >
                 <Mail className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                <span>work.reaanshkothari@gmail.com</span>
+                <span>Email PAWLY: work.reaanshkothari@gmail.com</span>
               </a>
               <a
                 href="tel:9820630814"
                 className="inline-flex items-center gap-2 hover:text-primary transition-colors"
               >
                 <Phone className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-                <span className="font-mono tabular-nums">9820630814</span>
+                <span className="font-mono tabular-nums">
+                  Call studio: 9820630814
+                </span>
               </a>
             </div>
           </div>
@@ -73,76 +94,77 @@ export function Footer({
             </h3>
             <ul className="flex flex-col gap-2 text-body-sm text-on-surface-variant">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateHomeSection('top')}
+                <a
+                  href="/"
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigateHomeSection('home'))
+                  }
                   className="hover:text-primary cursor-pointer"
                 >
-                  Home
-                </button>
+                  PAWLY home
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('about')}
+                <a
+                  href={getPagePath('about')}
+                  onClick={(e) => handleLink(e, () => onNavigatePage('about'))}
                   className="hover:text-primary cursor-pointer"
                 >
-                  About Us
-                </button>
+                  About our pet brand
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('blog')}
+                <a
+                  href={getPagePath('blog')}
+                  onClick={(e) => handleLink(e, () => onNavigatePage('blog'))}
                   className="hover:text-primary cursor-pointer"
                 >
-                  The PAWLY Blog
-                </button>
+                  Pet care blog guides
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('community')}
+                <a
+                  href={getPagePath('community')}
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigatePage('community'))
+                  }
                   className="hover:text-primary cursor-pointer"
                 >
-                  Pet Community
-                </button>
+                  Pet parent community
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('adoption')}
+                <a
+                  href={getPagePath('adoption')}
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigatePage('adoption'))
+                  }
                   className="hover:text-primary cursor-pointer"
                 >
-                  Pet Adoption
-                </button>
+                  Rescue pet adoption
+                </a>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2 flex flex-col gap-3">
-            <h3 className="font-title text-title-md text-on-surface">Shop</h3>
+            <h3 className="font-title text-title-md text-on-surface">
+              Shop Essentials
+            </h3>
             <ul className="flex flex-col gap-2 text-body-sm text-on-surface-variant">
-              {(
-                [
-                  'Pet Food',
-                  'Toys',
-                  'Accessories',
-                  'Beds & Furniture',
-                  'Pet Clothing',
-                ] as Exclude<ProductCategory, 'All'>[]
-              ).map((cat) => (
-                <li key={cat}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectCategory(cat);
-                      onNavigateHomeSection('shop');
-                    }}
-                    className="hover:text-primary cursor-pointer text-left"
+              {FOOTER_SHOP_LINKS.map((item) => (
+                <li key={item.category}>
+                  <a
+                    href={`/pet-shop/${CATEGORY_SLUG_MAP[item.category]}`}
+                    onClick={(e) =>
+                      handleLink(e, () =>
+                        onNavigateHomeSection('shop', item.category)
+                      )
+                    }
+                    className="hover:text-primary cursor-pointer"
                   >
-                    {cat}
-                  </button>
+                    {item.anchorText}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -150,53 +172,63 @@ export function Footer({
 
           <div className="lg:col-span-2 flex flex-col gap-3">
             <h3 className="font-title text-title-md text-on-surface">
-              Services &amp; Support
+              Grooming &amp; Support
             </h3>
             <ul className="flex flex-col gap-2 text-body-sm text-on-surface-variant">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateHomeSection('services')}
+                <a
+                  href="/pet-grooming-services"
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigateHomeSection('services'))
+                  }
                   className="hover:text-primary cursor-pointer"
                 >
-                  Professional Grooming
-                </button>
+                  Pet grooming studio
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateHomeSection('packages')}
+                <a
+                  href="/pet-grooming-services#packages"
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigateHomeSection('packages'))
+                  }
                   className="hover:text-primary cursor-pointer"
                 >
-                  Grooming Packages
-                </button>
+                  Grooming packages
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateHomeSection('booking')}
+                <a
+                  href="/pet-grooming-services#booking"
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigateHomeSection('booking'))
+                  }
                   className="hover:text-primary cursor-pointer"
                 >
-                  Book Appointment
-                </button>
+                  Book grooming slot
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('contact')}
+                <a
+                  href={getPagePath('contact')}
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigatePage('contact'))
+                  }
                   className="hover:text-primary cursor-pointer"
                 >
-                  Contact Us
-                </button>
+                  Contact pet support
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigatePage('contact')}
+                <a
+                  href="/contact-us#faq"
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigatePage('contact'))
+                  }
                   className="hover:text-primary cursor-pointer"
                 >
-                  FAQs
-                </button>
+                  Pet care FAQs
+                </a>
               </li>
             </ul>
           </div>
@@ -233,20 +265,20 @@ export function Footer({
         <div className="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-on-surface-variant">
           <p>© 2026 PAWLY Pet Lifestyle Pvt. Ltd. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => onNavigatePage('contact')}
+            <a
+              href="/contact-us#faq"
+              onClick={(e) => handleLink(e, () => onNavigatePage('contact'))}
               className="hover:text-primary cursor-pointer"
             >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigatePage('contact')}
+              Privacy Policy &amp; FAQs
+            </a>
+            <a
+              href="/contact-us"
+              onClick={(e) => handleLink(e, () => onNavigatePage('contact'))}
               className="hover:text-primary cursor-pointer"
             >
               Terms &amp; Conditions
-            </button>
+            </a>
           </div>
         </div>
       </div>

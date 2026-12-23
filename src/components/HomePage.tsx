@@ -16,7 +16,7 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, MouseEvent, useMemo, useState } from 'react';
 import {
   ADOPTABLE_PETS,
   CATEGORIES,
@@ -24,12 +24,16 @@ import {
   CUSTOMER_REVIEWS,
   formatINR,
   GROOMING_PACKAGES,
+  GROOMING_QA_ITEMS,
+  HOME_QA_ITEMS,
   PAWLY_CATALOG,
   PAWLY_IMAGES,
   SERVICE_OPTIONS,
 } from '../data/pawlyData';
+import { CATEGORY_SLUG_MAP } from '../seo';
 import {
   BookingRecord,
+  HomeSection,
   PageRoute,
   Product,
   ProductCategory,
@@ -39,7 +43,11 @@ import { SafeImage } from './SafeImage';
 interface HomePageProps {
   activeCategory: ProductCategory;
   wishlistIds: string[];
-  onSelectCategory: (cat: ProductCategory) => void;
+  onSelectCategory: (cat: ProductCategory, updateUrl?: boolean) => void;
+  onNavigateHomeSection: (
+    section: HomeSection,
+    category?: ProductCategory
+  ) => void;
   onAddToCart: (id: string, qty?: number) => void;
   onToggleWishlist: (id: string) => void;
   onOpenProduct: (product: Product) => void;
@@ -110,6 +118,7 @@ export function HomePage({
   activeCategory,
   wishlistIds,
   onSelectCategory,
+  onNavigateHomeSection,
   onAddToCart,
   onToggleWishlist,
   onOpenProduct,
@@ -141,6 +150,14 @@ export function HomePage({
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterDone, setNewsletterDone] = useState(false);
 
+  const handleLink = (e: MouseEvent<HTMLAnchorElement>, fn: () => void) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    fn();
+  };
+
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = PAWLY_CATALOG.filter((p) => {
@@ -167,14 +184,10 @@ export function HomePage({
     return [...list].sort((a, b) => b.pop - a.pop);
   }, [activeCategory, searchQuery, priceFilter, sortBy]);
 
-  const scrollToId = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   const handleChoosePackage = (pkgName: string) => {
     const match = SERVICE_OPTIONS.find((opt) => opt.includes(pkgName));
     if (match) setBookService(match);
-    scrollToId('booking');
+    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleBookingSubmit = (e: FormEvent) => {
@@ -218,32 +231,37 @@ export function HomePage({
                 Everything They Need. All in One Place.
               </h1>
               <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
-                Discover premium essentials, thoughtful care and everything your
-                furry companions deserve.
+                Discover natural pet essentials, gentle studio grooming, and
+                thoughtful care for your dogs and cats.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={() => scrollToId('shop')}
+                <a
+                  href="/pet-shop"
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigateHomeSection('shop'))
+                  }
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary hover:bg-primary-container transition-colors duration-180 font-label text-label-lg whitespace-nowrap cursor-pointer"
                 >
-                  <span>Explore Products</span>
+                  <span>Explore Pet Essentials</span>
                   <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToId('services')}
+                </a>
+                <a
+                  href="/pet-grooming-services"
+                  onClick={(e) =>
+                    handleLink(e, () => onNavigateHomeSection('services'))
+                  }
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-7 py-3.5 text-on-surface hover:bg-warm-beige transition-colors duration-180 font-label text-label-lg whitespace-nowrap cursor-pointer"
                 >
-                  <span>Discover Our Services</span>
-                </button>
+                  <span>Discover Grooming Services</span>
+                </a>
               </div>
             </div>
             <div className="lg:col-span-7">
               <div className="relative rounded-[24px] overflow-hidden border border-outline-variant bg-warm-beige aspect-[16/10]">
                 <SafeImage
                   src={PAWLY_IMAGES.heroDogCat}
-                  alt="Happy golden retriever and tabby cat relaxing together on a cream bouclé sofa in a sunlit living room"
+                  alt="Calm golden retriever and warm tabby cat relaxing together on a cream bouclé sofa in a sunlit living room"
+                  loading="eager"
                 />
               </div>
             </div>
@@ -264,34 +282,34 @@ export function HomePage({
                 comfort, and style.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                onSelectCategory('All');
-                scrollToId('shop');
-              }}
+            <a
+              href="/pet-shop"
+              onClick={(e) =>
+                handleLink(e, () => onNavigateHomeSection('shop', 'All'))
+              }
               className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline whitespace-nowrap self-start md:self-auto cursor-pointer"
             >
-              <span>View all products</span>
+              <span>Browse all pet products</span>
               <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4 items-stretch">
             {CATEGORY_CARDS.map((cat) => (
-              <button
+              <a
                 key={cat.category}
-                type="button"
-                onClick={() => {
-                  onSelectCategory(cat.category);
-                  scrollToId('shop');
-                }}
+                href={`/pet-shop/${CATEGORY_SLUG_MAP[cat.category]}`}
+                onClick={(e) =>
+                  handleLink(e, () =>
+                    onNavigateHomeSection('shop', cat.category)
+                  )
+                }
                 className="group h-full text-left rounded-[20px] bg-surface-container-lowest border border-outline-variant p-3 flex flex-col gap-3 hover:-translate-y-1 transition-transform duration-180 cursor-pointer"
               >
                 <div className="aspect-square w-full rounded-[12px] overflow-hidden bg-surface-container-low">
                   <SafeImage
                     src={cat.img}
-                    alt={cat.label}
+                    alt={`${cat.label} — ${cat.subtitle}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-280"
                   />
                 </div>
@@ -303,7 +321,7 @@ export function HomePage({
                     {cat.subtitle}
                   </span>
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -393,7 +411,7 @@ export function HomePage({
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => onSelectCategory(cat)}
+                    onClick={() => onSelectCategory(cat, true)}
                     className={`rounded-full px-4 py-1.5 font-label text-label-md whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'bg-primary text-on-primary'
@@ -418,7 +436,7 @@ export function HomePage({
                 onClick={() => {
                   setSearchQuery('');
                   setPriceFilter('all');
-                  onSelectCategory('All');
+                  onSelectCategory('All', true);
                 }}
                 className="rounded-full bg-primary px-6 py-2.5 text-on-primary font-label text-label-md hover:bg-primary-container transition-colors cursor-pointer"
               >
@@ -511,11 +529,11 @@ export function HomePage({
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-10">
           <div className="max-w-2xl flex flex-col gap-2">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-              Why PAWLY?
+              Why Do Pet Parents Choose PAWLY?
             </h2>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Five commitments that guide every product we stock and every
-              service we deliver.
+              Five commitments that guide every natural pet product we stock and
+              every grooming service we deliver.
             </p>
           </div>
 
@@ -570,14 +588,16 @@ export function HomePage({
                 warm hydro-baths, and gentle coat care tailored to your
                 pet&apos;s temperament.
               </p>
-              <button
-                type="button"
-                onClick={() => scrollToId('booking')}
+              <a
+                href="/pet-grooming-services#booking"
+                onClick={(e) =>
+                  handleLink(e, () => onNavigateHomeSection('booking'))
+                }
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary hover:bg-primary-container transition-colors duration-180 font-label text-label-lg whitespace-nowrap cursor-pointer"
               >
                 <Calendar className="w-[18px] h-[18px]" aria-hidden="true" />
-                <span>Book an Appointment</span>
-              </button>
+                <span>Book a Grooming Appointment</span>
+              </a>
             </div>
           </div>
 
@@ -620,8 +640,8 @@ export function HomePage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 rounded-[24px] overflow-hidden border border-outline-variant aspect-square bg-warm-beige">
               <SafeImage
-                src={PAWLY_IMAGES.careBalm}
-                alt="PAWLY everyday wellness balms and dental care"
+                src={PAWLY_IMAGES.careFlatlay}
+                alt="Botanical pet shampoo, bamboo slicker brush, woven collar, and paw butter balm"
               />
             </div>
             <div className="lg:col-span-7 flex flex-col gap-5">
@@ -654,17 +674,18 @@ export function HomePage({
                 </div>
               </div>
               <div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectCategory('Pet Care Essentials');
-                    scrollToId('shop');
-                  }}
+                <a
+                  href="/pet-shop/pet-care-essentials"
+                  onClick={(e) =>
+                    handleLink(e, () =>
+                      onNavigateHomeSection('shop', 'Pet Care Essentials')
+                    )
+                  }
                   className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-6 py-3 font-label text-label-lg text-on-surface hover:bg-warm-beige transition-colors cursor-pointer"
                 >
                   <span>Shop Wellness Essentials</span>
                   <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -737,6 +758,23 @@ export function HomePage({
                     {pkg.ctaLabel}
                   </button>
                 </article>
+              ))}
+            </div>
+
+            {/* Grooming Q&A Subheadings */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+              {GROOMING_QA_ITEMS.map((item) => (
+                <div
+                  key={item.question}
+                  className="rounded-[20px] bg-warm-beige border border-outline-variant p-6 flex flex-col gap-2"
+                >
+                  <h4 className="font-headline text-headline-sm text-on-surface">
+                    {item.question}
+                  </h4>
+                  <p className="font-body text-body-md text-on-surface-variant">
+                    {item.answer}
+                  </p>
+                </div>
               ))}
             </div>
           </div>
@@ -859,7 +897,7 @@ export function HomePage({
                     type="submit"
                     className="w-full rounded-full bg-primary px-7 py-3.5 text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors cursor-pointer"
                   >
-                    Book Now
+                    Confirm Grooming Slot
                   </button>
                 </div>
               </form>
@@ -899,35 +937,37 @@ export function HomePage({
                 forever home.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigatePage('adoption')}
+            <a
+              href="/pet-adoption"
+              onClick={(e) => handleLink(e, () => onNavigatePage('adoption'))}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-on-primary hover:bg-primary-container transition-colors duration-180 font-label text-label-lg whitespace-nowrap self-start md:self-auto cursor-pointer"
             >
-              <span>View Pets</span>
+              <span>Browse Rescue Dogs &amp; Cats</span>
               <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {ADOPTABLE_PETS.map((pet) => (
-              <button
+              <a
                 key={pet.id}
-                type="button"
-                onClick={() => onNavigatePage('adoption', pet.id)}
+                href={`/pet-adoption/${pet.id}`}
+                onClick={(e) =>
+                  handleLink(e, () => onNavigatePage('adoption', pet.id))
+                }
                 className="group h-full text-left rounded-[24px] bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col hover:-translate-y-0.5 transition-transform duration-180 cursor-pointer"
               >
                 <div className="aspect-[4/3] w-full bg-surface-container-low overflow-hidden">
                   <SafeImage
                     src={pet.img}
-                    alt={`${pet.name}, ${pet.age} ${pet.breed}`}
+                    alt={`${pet.name}, ${pet.age} ${pet.breed} rescue ${pet.species.toLowerCase()}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-280"
                   />
                 </div>
                 <div className="p-5 flex flex-col gap-1.5 w-full">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-title text-title-lg text-on-surface">
-                      {pet.name}
+                      Adopt {pet.name}
                     </h3>
                     <span className="font-label text-label-sm text-secondary">
                       {pet.age}
@@ -937,7 +977,7 @@ export function HomePage({
                     {pet.summary}
                   </p>
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -956,35 +996,77 @@ export function HomePage({
                 questions, and celebrate milestones with thousands of thoughtful
                 pet parents.
               </p>
-              <button
-                type="button"
-                onClick={() => onNavigatePage('community')}
+              <a
+                href="/pet-community"
+                onClick={(e) =>
+                  handleLink(e, () => onNavigatePage('community'))
+                }
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-7 py-3.5 text-on-surface hover:bg-warm-beige transition-colors duration-180 font-label text-label-lg whitespace-nowrap cursor-pointer"
               >
-                <span>Explore the Community</span>
+                <span>Join the Pet Community</span>
                 <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
-              </button>
+              </a>
             </div>
             <div className="lg:col-span-6 rounded-[24px] overflow-hidden border border-outline-variant aspect-[16/10] bg-warm-beige">
               <SafeImage
                 src={PAWLY_IMAGES.aboutLifestyle}
-                alt="Pet parents relaxing with their dog and cat in a sunlit home"
+                alt="Young beagle mix dog and ginger tabby cat relaxing together on a warm woven blanket"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* CUSTOMER REVIEWS */}
+      {/* QUESTIONS & ANSWERS SECTION */}
       <section className="bg-warm-beige py-section-sm lg:py-section">
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-10">
-          <div className="flex flex-col gap-2">
+          <div className="max-w-2xl flex flex-col gap-2">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-              Loved by Pet Parents
+              Quick Answers for Pet Parents
             </h2>
             <p className="font-body text-body-md text-on-surface-variant">
-              Real stories from families who trust PAWLY every day.
+              Clear answers about our natural pet products, grooming studio
+              visits, shelter adoption, and delivery across India.
             </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {HOME_QA_ITEMS.map((qa) => (
+              <article
+                key={qa.question}
+                className="rounded-[24px] bg-surface-container-lowest border border-outline-variant p-6 flex flex-col gap-2.5"
+              >
+                <h3 className="font-headline text-headline-sm text-on-surface">
+                  {qa.question}
+                </h3>
+                <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
+                  {qa.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CUSTOMER REVIEWS */}
+      <section className="bg-surface py-section-sm lg:py-section">
+        <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl flex flex-col gap-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Loved by Pet Parents
+              </h2>
+              <p className="font-body text-body-md text-on-surface-variant">
+                Real stories from families who trust PAWLY every day.
+              </p>
+            </div>
+            <a
+              href="/pet-care-blog"
+              onClick={(e) => handleLink(e, () => onNavigatePage('blog'))}
+              className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:underline whitespace-nowrap cursor-pointer"
+            >
+              <span>Read pet care blog guides</span>
+              <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -1025,7 +1107,7 @@ export function HomePage({
       </section>
 
       {/* NEWSLETTER */}
-      <section className="bg-surface py-section-sm lg:py-section">
+      <section className="bg-surface pb-section-sm lg:pb-section">
         <div className="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-xl">
           <div className="rounded-[24px] bg-primary px-8 py-12 lg:px-14 lg:py-16 text-on-primary flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-xl flex flex-col gap-2">

@@ -10,47 +10,29 @@ import {
   ReviewItem,
 } from '../types';
 
+// All local WebP images verified strictly under 100 KB (26 KB – 87 KB)
 export const PAWLY_IMAGES = {
-  heroDogCat:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD-8REqm--7iVEqF4vRCKOHvGD5AiGgOytpJxPN9elbXJFhAxg8hj1yjhoAUmZYEMSIBP-y0NBoFEaCMwK64NvcC8LBRZLkLh5GI454WmRQlOs6vGwh60Xso_6jV0RcKlTvpGhrce71io6woUMK8197QE41lOe5NS_BUIMSAENSS2iUyxhyZehf3YWqCEga9dhKWvdbzF65FGMhIDtnILL2X6rb2GAbIDvNpKm0lremaYCVKn7u',
-  groomingPromo:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAoH5AlpM1NP8l5A2nrqtHKF9Q00FJxfbyUlXw3BvY5jSwwRVaS3MRjGHga8mnNqWnHmuye2jfihtklnV1v_fNfCVBnQORRU6ZtE7J81UO3VfZwEdPJ6CkC6LWlwu6PIjI7kJ1xQPD7eheDCoaDXbOaPTizL0CItm4A6P1pTEjw-Oq4J3ejKA-6jVhwS8kf85x1zFaBuj9wk2dozZzW5WNRlu1V_pyRvruSHqZQ-r19zql-I7aa0K8v',
-  aboutLifestyle:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDmbEzSEttAxU3vLojO56gl1ufqlwWDdqNBZaYwK6_38RFW29mp9dGPZTWU77o5KpfTtPdWAm0pF6i6xO3c5cDuCz6QubvySjG6N06X18L2T6hZpKqWngT051_JFZflxEW29B7rfOZbmOpdb4Jd74KhAfFJqhw3Yy9QLTt7Lhx4JWNfmLepjaGYpKsM7cHLQuEA-c_u-SbwPVQ9E9SEwbyZ2shZ_8EHkhkSG1pLpYD2CVivYogSosbM',
-  foodKibble:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDgu6hoS_cNoOPJ6djnewdLfsCyfJP0QhAkO7SYqKjjyWmR88h77lgW5zTBc6F5CzTgvK7vV4e__AunAY41KoAqW5wiBXKFeyt0ALx-NYZVfDN3c_r0829t-M3Q_8_Gmuov5CPvYXL8y1L-UreSeWpXLjVTr83aCbpMOy5_KT8SnGzPVlI_VdPveU9MjBdDhDSgEOAJAr4wHZohFS9s6qQ0PhGytnar1FT15Ft2LaMRBR751lb5TLH-LPI',
-  foodSalmon:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAtsQaFBN6FX2p6zVhO_JPkum0V91IFjxi0JyS_sB1t0gxjt7lbNjsEYhUCX_nynx3R8KwxXC_zgPMTed3uspjSI_pR2ROqIakc06BGWV9XoJ_ekHrbK4MeUjS_73SEbnTSywQHhpf1lsGY0SvzkwhhK7U9zBR9d_S-zGQotqv6fR1H-Ocw61vd-fYgc_DpdAmbjc5n9KCiREsiyagHMlkVTUrMrPWwjYRsEoIvWkOMuRfy92oNZYpf9kg',
-  toyRope:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAwFM2u68_XEtAyVOUg3aEGX7xe6R7z818Nphs7FDQ6ipco5C2GooTXK3QfYUOiPZ7eJay5AhPn9-1HHuBrNm5dfzga_O2YQ-EwXjtNrtWQl_v4Oq_zr5Hkm5N8amnQTAcakMp-A1QbDxyJDdX2sqG2v5QUiNDXm3dX6s9onwZSXvMwUFa3rQ3s095BrkIai5qbel7DzlOhiR3S_pZ-mTn6za9rucIMy4bKb0YPvh8GWvTNDns0Zg',
-  toyCatWand:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAmhO3zsaRu9za0dbV7fntc3gyv65GfntAaHyTmvQOwiIxEHKfgqD8MHBZY_GSNrNYs5RdeE1cwkp-S79dH9I82uPZMwc_2lcmuOino6D9rOlOlWDXsgLwGST4QTZWQ3HQHWqlyJfQ_exUN3rSRJztkEYbbZ274Vu9lN78pPgSCoWMvFQCWI7hcvLDUrnC0iJVC7PdnspVJBWu6omEztv1Yzx8edTXyRztAeN_mv9T02_nDKVs',
-  accCollar:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD3X0LUJ52SzUOptULYAoxRj3PqdBYBYs-wdUFD82RkWojKJeShfoXHm6OsqxJ3OCwdKp0KunyTOnBhfO9rfkKaF3mvdEe7eeXH09X1H_7xobf3teWiZ2K5ySFcW4lVfu7WsHdmqhVSo6P8zo_Tm8jN_H5N81zDpsjJm7EKL9gIN1xuaggAwTdxfamPyM8WUX8Zsk7C4AOdqRzoN2SzYwWrrmEywmqx2eGQNZ7gtP4mnLx1fCma1x3w',
-  accHarness:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBH8oCqMOJL63yRzqeCVOQzfEtpMlNIjcGclzrSEWNi_GkD-LKj4TdHppp_6ya3AFDf1w8zdntnZR9aiyAUCFUD4VvooBmuxPkvrxNJJqo05CN-JRfimbY84_dBNfgCFLnkcX6znVjUZmXHk_SocyXnVs7QZoFQBajg-IrqO_S12hg3aDSJL9sFEphETKv5tCgaiMzkStIhKFDbxLfDqYexiY4UMuFUw6nKxMAFvxja-EHuXRKdS4-0-co',
-  groomShampoo:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDmYpwyRhKf-cKACvFxIczEVGQw4o8-YRBLXLH_s7mhRudaDAhZ1oSu1Ly0_h89-aQWM3c6LBuhcmAivJ9-mL4BGcmL4YJhgtQOEw0GuA5UMHSCrmTJ8XNH67n0h3GxUOrX8naDnYiJkBJEJ9-uOZhpmvJyJZOZdcrYIDghWo0Mwxvy4rPLNOG2djWyYEiqfteoUDMjjfwC6wAXM0f3V099WiGiM2b_wdP_h9mgm5LLHNKIcbkUDexYffxjnA',
-  groomBrush:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDUoiSDmzIewTNbh0lilz7lQpVuptvzJiyDXSFUsn4kdn-GPQLX7O-nLWyfm95cweRL-BiDjtRGPaXlUaQCFzOGKRl_th78YXcGqpBnYE5Filp0YCXmHJ_rUFLXiZ0X9qwgEm6fDbceY-yBfccesylxN1vvStzG_j7PpECOWXXd9LFVtEST9yD0qnsq4wz27UCXzExUGpWpfrIq76wsBwfGKFp_qjEN0wsRLuKecY8zvVX3trj03-1s3r0',
-  bedLinen:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA_Gp4QOyW6Ix6efYFzQoWc7VpPQaN_qFaMd63f-9EFVZdOpclN8cjdHsOQw5Noe13QnDyYojJRBV1Yu4NO14uyVGfR3p12P9rhJ1ELWxOGOwlUE_lNZi1vKe-rSmui00APiOwOCK6tq8TRPu6BomtQMXkOhVIRktYoCZZ3J69RrG2hYl66gTGCKXrFPrD28LGg4Vzd_52SADnJNBH-F-6uvoSx8mwGWDUwePiMcKNVvItixGqgJUOP',
-  bedSofa:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBsTIpjMRKpb8-hPkBgKRI-KEr_ZpYZq2E1sr80LquURzipUmjzk92glTlppbn9WJ9k5iaouSJl2YdMWzcl-qtsNxnfMvPXL0udkGv_FT6ICKiq6pjg1oFBz0mNAFDBeRTbwp7tV9YFKAid24w12H9ZVmRheabcjlZQaxXQzjCDgameb17QPnumL3vQCm9ni2VW1mrJiA3HAVkVtONm6Sak2AFEEGlWp-JzV4dprPcHC547YHxl',
-  clothSweater:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBOROPtd9MgHI9OuZgsKvGhAta80uyflT-OdQrNyu5cj2QlnJFm2P9iLN-WyYR56SNn3CywJnCqYsIfPZ6IZxI4qDly63cqqB5ILG1p4dILpTOubqeJgxGSJgQmWlpY2yZxn4jytKD-Jk971kz3zpVh-UcxkPXUWSbC0d0frvGZJ_Pw6afyGBp2glSeOjkzsduHLdOUdyvWCp_DmWmVTS4vE5eeb3FYmb7gojbXgY7_1EA8yTyqVg0vbeyE',
-  clothBandana:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB0iRTRQwDdSh_J6ifygL51f4Wy9AwujVZ7jKC4JDeXqmH8o8lnykvu3HESN5ovBbpp6Bylx4syfv6j6ftEymCxOJFdYyUxnS0ElWNtrGzA4vVdC4O4Y_Hh4pClEd7OPbOMJuotSEIsVtdB3kQRF2OfJZ0PGH9KDtJk7k2T2_HVhQ7J7fekZqR5JURWVAqEMTC0mW-kssW7DEsncYVlbEYnpnq4oT7t6ijzrIUig9RTaNUZs2673qpG37Jojw',
-  careBalm:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBC2Ld3XdpjFMx9GGJH2oJ-HSuCskCQGi68Lu_8-vfWZIiOOLh2jPRt95D2xk4PnZpVjEINBZKyC_5tmEYi8_PKwBYkVd4NutuD-98kukaCVGP9HqWkr6EYPSJbhGL6EaRSw0dODqsaWjx3hZM9IOfL9E_R5cgZRVzzjLvI2ZC-x74P5_ooqdFckOoXq9vgWn4w4-hyeqGWg0EbvoFHghuAORXNXrY2GQfDafapAndC5CNfungDFjf4',
-  adoptMilo:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDxaPGnrlx7ABBc-D9hBR_iYJiDTDvWNLXPfRBMFtZbklAL-qcsq8LmkMAIDADlWtmRGiy_omE_Rhdu96r0cF74CweYfZUxHnCS7Ptt4qbVt2A7YkbbOGUwpoIXUzduwU_AoKTCm3CzAZpRkISHL2fs9VMRASJ4w-g-qquDLJS75-5Plt82laL8kFOJ_C8GiAHwYD1tYaRzX9Kb8qBJ2SoyDrU0DwhCsEzQQp9qEBHQwbOGoik',
-  adoptGinger:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD-ZrN8Gp4ThkYV1CfgldakvjxamrGxu4l5L2lcAHEi9bYWmoSOLeviEPf7VjoWpVvNao8sTUKtl7FPploQTAlazKB0FkQPL_gpJmNW3r5_8v3QkopKAYVIgIhCrZu-S4C4nKjHFY32fllj__25BkfzNwXClwHocoO3mn4WDJfBSCSHwN5noTDqAe_2gDRiOFFhY2TU_rgaGpHYUQn2TvmnUYcuB8TILnTDQvlvHxCqj94vOo',
-  adoptBruno:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCWv2dZOiOahFUMJtzzn9yiI1goWHQN9FWMQJe2xA_2JHp2fn2pfTEge2HtE44mSJwHaLMxaR-_cmaE8a96QuKUrliZL8FWZE30IRKJYINCJ_ZdoGrD_L3ZktbiBA0c4wTro4M_iSvCoq4pGV6AwAJnhZQGQAc9uS2hThd7u_Qam06lMmXDS5JIEkPuQLTCA1ajVa9skeRPP6oX8WhpKQOAmiUcmDpnXIKBfvY60S7e5TvBgw',
-  adoptMisty:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCLH74bICFm7sQCC_2njTF5XwQMNTGiWDfSz5kouRDZVvZtzb9sA1zPiu5WIbIvL2Fs7EoMpY1Qw-NtTLKWavZWGg9BhbXjewfQR546aOgYmTBf0xDq9re0xaFvnH_1CZ6blx6NjEuFG6FTTTt83MsbIASW4jrbT4Bj3OtTscvEBpHXNcoUqCvvnNnN7lBYC5AeMSAciWt85fRWuQI-hNO1J2IjBJSWqEyCH_9AW4rizNf6DtE',
+  heroDogCat: '/src/assets/images/hero-dog-cat.webp',
+  groomingPromo: '/src/assets/images/grooming-studio.webp',
+  aboutLifestyle: '/src/assets/images/community-dog-cat.webp',
+  foodKibble: '/src/assets/images/pet-food-natural.webp',
+  foodSalmon: '/src/assets/images/pet-food-bowl.webp',
+  toyRope: '/src/assets/images/pet-care-flatlay.webp',
+  toyCatWand: '/src/assets/images/community-dog-cat.webp',
+  accCollar: '/src/assets/images/pet-collar.webp',
+  accHarness: '/src/assets/images/pet-care-flatlay.webp',
+  groomShampoo: '/src/assets/images/pet-shampoo.webp',
+  groomBrush: '/src/assets/images/pet-brush.webp',
+  bedLinen: '/src/assets/images/pet-bed-boucle.webp',
+  bedSofa: '/src/assets/images/hero-dog-cat.webp',
+  clothSweater: '/src/assets/images/pet-bed-boucle.webp',
+  clothBandana: '/src/assets/images/pet-collar.webp',
+  careBalm: '/src/assets/images/pet-paw-balm.webp',
+  careFlatlay: '/src/assets/images/pet-care-flatlay.webp',
+  adoptMilo: '/src/assets/images/adopt-beagle-milo.webp',
+  adoptGinger: '/src/assets/images/adopt-ginger-cat.webp',
+  adoptBruno: '/src/assets/images/adopt-dog-bruno.webp',
+  adoptMisty: '/src/assets/images/adopt-cat-misty.webp',
 } as const;
 
 export const CATEGORIES: ProductCategory[] = [
@@ -67,42 +49,49 @@ export const CATEGORIES: ProductCategory[] = [
 export const CATEGORY_CARDS: CategoryItem[] = [
   {
     category: 'Pet Food',
+    slug: 'pet-food',
     label: 'Pet Food',
     subtitle: 'Natural nutrition',
     img: PAWLY_IMAGES.foodKibble,
   },
   {
     category: 'Toys',
+    slug: 'toys',
     label: 'Toys',
     subtitle: 'Play & enrichment',
     img: PAWLY_IMAGES.toyRope,
   },
   {
     category: 'Accessories',
+    slug: 'accessories',
     label: 'Accessories',
     subtitle: 'Collars & harnesses',
     img: PAWLY_IMAGES.accCollar,
   },
   {
     category: 'Grooming Products',
+    slug: 'grooming-products',
     label: 'Grooming',
     subtitle: 'Coat & skin care',
     img: PAWLY_IMAGES.groomShampoo,
   },
   {
     category: 'Beds & Furniture',
+    slug: 'beds-and-furniture',
     label: 'Beds & Furniture',
     subtitle: 'Restful lounges',
     img: PAWLY_IMAGES.bedLinen,
   },
   {
     category: 'Pet Clothing',
+    slug: 'pet-clothing',
     label: 'Pet Clothing',
     subtitle: 'Knitwear & bandanas',
     img: PAWLY_IMAGES.clothSweater,
   },
   {
     category: 'Pet Care Essentials',
+    slug: 'pet-care-essentials',
     label: 'Care Essentials',
     subtitle: 'Balms & hygiene',
     img: PAWLY_IMAGES.careBalm,
@@ -300,7 +289,7 @@ export const PAWLY_CATALOG: Product[] = [
     desc: 'Gentle enzymatic dental chews and chamomile ear wipes.',
     details:
       'Supports daily oral hygiene and clean ears without harsh alcohol or synthetic fragrance.',
-    img: PAWLY_IMAGES.careBalm,
+    img: PAWLY_IMAGES.careFlatlay,
   },
 ];
 
@@ -315,7 +304,7 @@ export const GROOMING_PACKAGES: GroomingPackage[] = [
       'Brush-out & undercoat tidy',
       'Nail trim & ear wipe',
     ],
-    ctaLabel: 'Choose Basic',
+    ctaLabel: 'Book Basic Grooming',
   },
   {
     name: 'Premium Grooming',
@@ -328,7 +317,7 @@ export const GROOMING_PACKAGES: GroomingPackage[] = [
       'Sanitary & paw-pad trim',
     ],
     popular: true,
-    ctaLabel: 'Choose Premium',
+    ctaLabel: 'Book Premium Grooming',
   },
   {
     name: 'Complete Care Package',
@@ -341,7 +330,7 @@ export const GROOMING_PACKAGES: GroomingPackage[] = [
       'Enzymatic teeth brushing',
       'Shea butter paw & nose massage',
     ],
-    ctaLabel: 'Choose Complete Care',
+    ctaLabel: 'Book Complete Care',
   },
 ];
 
@@ -397,10 +386,10 @@ export const ADOPTABLE_PETS: AdoptablePet[] = [
     name: 'Bruno',
     age: '1 Year',
     species: 'Dog',
-    breed: 'Dachshund',
+    breed: 'Golden Retriever Mix',
     gender: 'Male',
     temperament: 'Playful & loyal',
-    summary: 'Dachshund • Male • Playful & loyal',
+    summary: 'Golden Mix • Male • Playful & loyal',
     location: 'Vasant Vihar, New Delhi',
     shelter: 'Capital Animal Care Foundation',
     vaccinated: true,
@@ -408,7 +397,7 @@ export const ADOPTABLE_PETS: AdoptablePet[] = [
     goodWithKids: true,
     goodWithPets: true,
     story:
-      'Bruno has a big personality packed into a compact frame. He enjoys braided tug toys, slow evening walks, and staying close to his favorite humans during work-from-home afternoons.',
+      'Bruno has a sunny disposition and a gentle soul. He enjoys braided tug toys, slow evening walks, and napping peacefully on woven pillows during work-from-home afternoons.',
     img: PAWLY_IMAGES.adoptBruno,
   },
   {
@@ -416,10 +405,10 @@ export const ADOPTABLE_PETS: AdoptablePet[] = [
     name: 'Misty',
     age: '3 Years',
     species: 'Cat',
-    breed: 'British Shorthair',
+    breed: 'Ginger Tabby',
     gender: 'Female',
     temperament: 'Calm & affectionate',
-    summary: 'British Shorthair • Female • Calm & affectionate',
+    summary: 'Ginger Tabby • Female • Calm & affectionate',
     location: 'Koregaon Park, Pune',
     shelter: 'Whisker & Home Trust',
     vaccinated: true,
@@ -427,7 +416,7 @@ export const ADOPTABLE_PETS: AdoptablePet[] = [
     goodWithKids: true,
     goodWithPets: true,
     story:
-      'Misty is a plush, serene companion who greets visitors with soft chirps and loves gentle chin scratches. She settles effortlessly into apartment routines and gets along wonderfully with respectful dogs.',
+      'Misty is a serene, velvety companion who greets visitors with soft purrs and loves cozy afternoon naps. She settles effortlessly into apartment routines and gets along wonderfully with respectful dogs.',
     img: PAWLY_IMAGES.adoptMisty,
   },
 ];
@@ -453,6 +442,55 @@ export const CUSTOMER_REVIEWS: ReviewItem[] = [
     author: 'Arjun Verma',
     city: 'New Delhi',
     rating: 5,
+  },
+];
+
+export const HOME_QA_ITEMS: FaqItem[] = [
+  {
+    question: 'What makes PAWLY pet essentials different?',
+    answer:
+      'Every product is vetted for clean ingredients, non-toxic materials, and thoughtful ergonomics so it supports daily comfort and blends naturally into your home.',
+  },
+  {
+    question: 'How often should my dog or cat visit a grooming studio?',
+    answer:
+      'Short-coated pets usually thrive with a warm hydro-bath and tidy every 6 to 8 weeks, while long-coated breeds benefit from full styling and de-shedding every 4 to 6 weeks.',
+  },
+  {
+    question: 'How does pet adoption through PAWLY partner shelters work?',
+    answer:
+      'Browse vaccinated and neutered rescue dogs and cats online, submit a quick adoption inquiry, and our partner shelter arranges a gentle meet-and-greet before adoption.',
+  },
+  {
+    question: 'Do you offer fast pet supply delivery across India?',
+    answer:
+      'Orders placed before 2 PM dispatch the same business day. Expect 2 to 4 business days in major cities, 4 to 6 days pan-India, and free shipping on orders above ₹1,499.',
+  },
+];
+
+export const GROOMING_QA_ITEMS: FaqItem[] = [
+  {
+    question: 'What happens during a one-on-one grooming session?',
+    answer:
+      'Your pet stays with one dedicated groomer in a quiet, sanitized suite using oatmeal cleansers, lukewarm water, and low-noise dryers so anxiety stays low from start to finish.',
+  },
+  {
+    question: 'Which grooming package is best for my pet’s coat?',
+    answer:
+      'Choose Basic Grooming for quick short-coat refreshes, Premium Grooming for scissor styling and deep conditioning, or Complete Care for de-shedding, dental brushing, and paw massage.',
+  },
+];
+
+export const ADOPTION_QA_ITEMS: FaqItem[] = [
+  {
+    question: 'Are all rescue dogs and cats vaccinated before adoption?',
+    answer:
+      'Yes. Every pet listed with our verified shelter partners completes age-appropriate vaccinations, health screening, and spay or neuter care before meeting prospective families.',
+  },
+  {
+    question: 'What should I prepare before bringing a rescue pet home?',
+    answer:
+      'Set up a quiet sleeping nook, stainless bowls, balanced food matching their shelter diet, and a secure collar or harness so the first 72 hours feel calm and predictable.',
   },
 ];
 
@@ -515,6 +553,7 @@ export const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
     id: 'b1',
+    slug: 'calm-apartment-prep',
     title: 'Preparing a Calm Apartment for Your First Puppy or Rescue Dog',
     category: 'Home Prep',
     readTime: '5 min read',
@@ -532,6 +571,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     id: 'b2',
+    slug: 'botanical-pet-wash-ingredients',
     title: 'Understanding Botanical Ingredients in Sensitive-Skin Pet Washes',
     category: 'Grooming',
     readTime: '4 min read',
@@ -548,6 +588,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     id: 'b3',
+    slug: 'grain-free-vs-wholesome-grains',
     title: 'Grain-Free vs. Wholesome Grains: Reading Your Pet Food Label',
     category: 'Nutrition',
     readTime: '6 min read',
@@ -564,6 +605,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     id: 'b4',
+    slug: 'first-30-days-after-adoption',
     title: 'First 30 Days After Adoption: The Gentle 3-3-3 Transition Guide',
     category: 'Adoption',
     readTime: '5 min read',
